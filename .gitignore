@@ -1,0 +1,22 @@
+# whitelist: only the source of Realmforge goes into the repository
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/xmake.lua
+!/Realmforge.ini
+!/src/
+!/papyrus/
+!/papyrus-cos/
+!/view/
+!/data/
+!/esp/
+/esp/*.esp
+/esp/_empty.esp
+!/tools/
+/tools/test/
+/tools/vortex_install.py
+/tools/facegen_*
+/tools/facegen-npc-liste.txt
+/tools/cos_audit.py
+__pycache__/

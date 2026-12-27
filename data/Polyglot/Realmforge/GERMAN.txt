@@ -1,0 +1,95 @@
+# Realmforge - Deutsch (Polyglot). Englisch<TAB>Deutsch.
+_name	Deutsch
+_by	Realmforge
+Realm	Reich
+Cities	Städte
+choose	auswählen
+tab	Reiter
+close	schließen
+Treasury	Schatzkammer
+Treasury (gold)	Schatzkammer (Gold)
+Stores	Vorräte
+Food	Nahrung
+Materials	Material
+Equipment	Ausrüstung
+Territory	Gebiet
+Villages	Dörfer
+Settlements	Siedlungen
+Your realm	Dein Reich
+Your cities	Deine Städte
+Your city	Deine Stadt
+1 city under your rule	1 Stadt unter deiner Herrschaft
+{0} cities under your rule	{0} Städte unter deiner Herrschaft
+happiness {0} %, {1} people	Zufriedenheit {0} %, {1} Einwohner
+Held by {0}	Im Besitz von {0}
+nobody	niemandem
+vacant	unbesetzt
+No realm yet	Noch kein Reich
+Read the book How to Start a Faction (book chest near Riverwood) to found your faction: name, troop name, banner and colour, then the races you allow.	Lies das Buch „How to Start a Faction“ (Bücherkiste bei Flusswald), um deine Fraktion zu gründen: Name, Name der Truppen, Banner und Farbe, danach die erlaubten Völker.
+The economy of your realm starts at the end of the founding (race selection).	Die Wirtschaft deines Reichs startet am Ende der Gründung (Wahl der Völker).
+The Conquest plugin of Realmforge (Realmforge - Conquest.esp) is not loaded.	Das Conquest-Plugin von Realmforge (Realmforge - Conquest.esp) ist nicht geladen.
+No city data yet.	Noch keine Stadtdaten.
+The economy of this city is still being set up.	Die Wirtschaft dieser Stadt wird noch eingerichtet.
+Happiness	Zufriedenheit
+Court	Hof
+Jarl	Jarl
+Steward	Verwalter
+Housecarl	Hauskerl
+Court mage	Hofmagier
+People	Bevölkerung
+Population	Einwohner
+Commoners	Gemeine
+Workers	Arbeiter
+Unemployed	Arbeitslose
+Guards	Wachen
+Food shortfall	Nahrungsmangel
+Income tax	Einkommensteuer
+Housing tax	Wohnsteuer
+Taxes collected	Eingenommene Steuern
+Wages paid	Gezahlte Löhne
+Production per day	Erzeugung pro Tag
+Farms	Höfe
+Hunting (food)	Jagd (Nahrung)
+Fishing	Fischerei
+Mines	Minen
+Lumber	Holz
+Hunting (hides)	Jagd (Felle)
+Buildings	Gebäude
+Hunting lodges	Jagdhütten
+Fisheries	Fischereien
+Logging camps	Holzfällerlager
+Lumber mills	Sägewerke
+Tanneries	Gerbereien
+Smelters	Schmelzen
+Cookeries	Garküchen
+Blacksmiths	Schmieden
+Shops	Läden
+Houses	Häuser
+Military	Militär
+Barracks level	Stufe der Kaserne
+Military personnel	Soldaten
+Regiments at home	Regimenter daheim
+Regiments deployed	Regimenter im Einsatz
+Another menu is open - close it first.	Ein anderes Menü ist offen – schließ es zuerst.
+Realmforge needs Prisma UI or Magelight UI for its window.	Realmforge braucht Prisma UI oder Magelight UI für sein Fenster.
+Battles and war	Schlachten und Krieg
+Realm window	Reichsfenster
+Hotkey for the realm window	Taste für das Reichsfenster
+A key that opens and closes the realm window. Unmapped: only the lesser power Realm opens it.	Eine Taste, die das Reichsfenster öffnet und schließt. Ohne Belegung öffnet es nur die niedere Kraft „Reich“.
+The lesser power Realm opens it too.	Die niedere Kraft „Reich“ öffnet es auch.
+Realm is in the Powers section of your magic menu.	„Reich“ steht im Magiemenü unter Kräfte.
+Legende	Legende
+Report deeds as a ruler to Legende	Taten als Herrscher an Legende melden
+Founding your realm, taking cities, becoming jarl, executing or pardoning prisoners and changing taxes count for your reputation in Legende. Off: Legende hears nothing from Realmforge.	Reichsgründung, eroberte Städte, der Aufstieg zum Jarl, hingerichtete oder begnadigte Gefangene und geänderte Steuern zählen für deinen Ruf in Legende. Aus: Legende erfährt nichts von Realmforge.
+Effect of standing on happiness	Einfluss des Ansehens auf die Zufriedenheit
+How much your standing in a hold (Legende) changes the happiness of your cities there, at most this many points up or down. 0 = no effect.	Wie stark dein Ansehen in einem Fürstentum (Legende) die Zufriedenheit deiner Städte dort verändert, höchstens so viele Punkte nach oben oder unten. 0 = kein Einfluss.
+Battles	Schlachten
+Battle size (soldiers per side)	Schlachtgröße (Soldaten pro Seite)
+How many soldiers fight on each side at the same time in sieges and battles. Fewer is easier on weaker computers.	Wie viele Soldaten in Belagerungen und Schlachten gleichzeitig auf jeder Seite kämpfen. Weniger schont schwächere Rechner.
+Reinforcement speed	Nachschubtempo
+How fast fallen soldiers are replaced during a battle.	Wie schnell gefallene Soldaten während einer Schlacht ersetzt werden.
+War	Krieg
+Enemy recovery time	Erholungszeit der Feinde
+Game hours an enemy army needs to recover after a battle.	Spielstunden, die ein feindliches Heer nach einer Schlacht zur Erholung braucht.
+Enemy respawn time	Nachrückzeit der Feinde
+Game hours until defeated enemy troops are replaced.	Spielstunden, bis besiegte feindliche Truppen ersetzt werden.

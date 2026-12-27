@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Realmforge</title>
+<style>
+/* Realmforge - realm window. House style of the user's Prisma menus (Delicious, Heartbound, Legende, Bonded Steeds):
+   dark translucent panel, thin accent border with a soft glow, Futura Condensed, sizes in vh/vw.
+   Realmforge's accent: cold steel with banner red for warnings. */
+html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; height: 100%; }
+body { font-family: "Futura Condensed", "Segoe UI", Arial, sans-serif; color: #e4e2dc; user-select: none; }
+#wrap { position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+        background: radial-gradient(ellipse at center, rgba(8,10,14,0.30), rgba(4,5,8,0.70)); }
+#wrap.open { display: flex; }
+
+#panel {
+  position: relative; width: 78vw; height: 78vh; display: flex; flex-direction: column;
+  background: linear-gradient(180deg, rgba(18,21,26,0.95), rgba(9,11,14,0.93));
+  border: 1px solid rgba(150,176,204,0.42); border-radius: 6px;
+  box-shadow: 0 0 44px rgba(110,140,175,0.20), inset 0 0 30px rgba(110,140,175,0.06);
+}
+
+header { display: flex; align-items: center; gap: 1.4vw; padding: 1.4vh 1.6vw 1.1vh; border-bottom: 1px solid rgba(150,176,204,0.24); }
+#title { font-size: 2.6vh; letter-spacing: 0.14em; color: #c9d9ea; text-transform: uppercase; white-space: nowrap; }
+#realm { flex: 1; font-size: 1.9vh; color: #a9b4c0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#gold { font-size: 1.7vh; color: #a9b4c0; white-space: nowrap; }
+#gold b { color: #e8cf8f; font-weight: 600; }
+
+#tabs { display: flex; gap: 0.4vw; padding: 0.8vh 1.4vw 0; border-bottom: 1px solid rgba(150,176,204,0.18); }
+.tab { font-size: 1.7vh; letter-spacing: 0.12em; text-transform: uppercase; color: #8e99a6; padding: 0.7vh 1.1vw 0.8vh;
+       cursor: pointer; border-bottom: 2px solid transparent; }
+.tab:hover { color: #d6e2ee; }
+.tab.on { color: #fff; border-bottom-color: #9fc0e0; }
+
+main { flex: 1; display: flex; min-height: 0; }
+.col { display: flex; flex-direction: column; min-height: 0; }
+.col + .col { border-left: 1px solid rgba(150,176,204,0.16); }
+.colhead { font-size: 1.45vh; letter-spacing: 0.16em; color: #7f8c99; text-transform: uppercase; padding: 1.1vh 1.2vw 0.6vh; }
+.list, .scroll { flex: 1; overflow-y: auto; }
+.list { padding: 0.3vh 0 1vh; }
+.list::-webkit-scrollbar, .scroll::-webkit-scrollbar { width: 6px; }
+.list::-webkit-scrollbar-thumb, .scroll::-webkit-scrollbar-thumb { background: rgba(150,176,204,0.3); border-radius: 3px; }
+
+.row { display: flex; align-items: baseline; gap: 0.8vw; padding: 0.55vh 1.2vw; font-size: 1.95vh; cursor: pointer; border-left: 3px solid transparent; }
+.row .grow { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .meta { font-size: 1.6vh; color: #9aa6b3; white-space: nowrap; }
+.row.mine .grow::after { content: "  \2691"; color: #d26a5c; }
+.row.sel { background: linear-gradient(90deg, rgba(150,185,220,0.28), rgba(150,185,220,0.04)); color: #fff; border-left-color: #9fc0e0; }
+.row.sel .meta { color: #dce7f2; }
+
+.detail { padding: 1.4vh 1.8vw 1.6vh; }
+.big { font-size: 3.2vh; letter-spacing: 0.05em; color: #e3edf7; }
+.sub { font-size: 1.7vh; color: #9aa6b3; margin-top: 0.4vh; }
+.sec { padding-top: 1.6vh; font-size: 1.4vh; letter-spacing: 0.2em; color: #8fb0d0; text-transform: uppercase; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.4vw; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; column-gap: 2vw; }
+.kv { display: flex; justify-content: space-between; align-items: baseline; padding: 0.45vh 0; font-size: 1.85vh;
+      border-bottom: 1px solid rgba(150,176,204,0.08); }
+.kv .k { color: #b7c0ca; }
+.kv .v { color: #f1eee6; white-space: nowrap; }
+.dim { color: #727d89; }
+.bad { color: #e8907f !important; }
+.good { color: #9fd49a !important; }
+.bar { margin: 0.8vh 0 0.3vh; font-size: 1.6vh; color: #b7c0ca; }
+.bar .t { display: flex; justify-content: space-between; }
+.bar .track { height: 0.7vh; background: rgba(255,255,255,0.08); border-radius: 3px; margin-top: 0.4vh; overflow: hidden; }
+.bar .fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, #5f84aa, #b6d2ee); }
+.bar .fill.low { background: linear-gradient(90deg, #8e2f24, #d26a5c); }
+.note { margin-top: 1.4vh; padding: 1vh 1vw; border: 1px solid rgba(150,176,204,0.25); border-radius: 4px; font-size: 1.75vh;
+        color: #c8d3de; line-height: 1.45; }
+
+footer { padding: 0.8vh 1.6vw 1.1vh; border-top: 1px solid rgba(150,176,204,0.20); font-size: 1.45vh; color: #8a95a1;
+         display: flex; gap: 1.6vw; flex-wrap: wrap; }
+footer b { color: #e4e2dc; font-weight: 600; }
+#ver { margin-left: auto; color: #5f6a76; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="panel">
+    <header>
+      <div id="title">Realmforge</div>
+      <div id="realm"></div>
+      <div id="gold"></div>
+    </header>
+    <div id="tabs"></div>
+    <main id="main"></main>
+    <footer>
+      <span><b>&#8593; &#8595;</b> <span id="k-choose">choose</span></span>
+      <span><b>&#8592; &#8594;</b> / <b>LB RB</b> <span id="k-tab">tab</span></span>
+      <span><b>Esc</b> / <b>B</b> <span id="k-close">close</span></span>
+      <span id="ver"></span>
+    </footer>
+  </div>
+</div>
+<script>
+var data = null, tab = "realm", city = 0, TR = {};
+// Polyglot: TR is the table of the language in effect ({} = English); F fills {0}, {1} ...
+function L(s) { return TR[s] || s; }
+function F(s) { var a = arguments; return L(s).replace(/\{(\d)\}/g, function (m, i) { return a[+i + 1]; }); }
+var TABS = [{ id: "realm", name: "Realm" }, { id: "cities", name: "Cities" }];
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function kv(k, v, cls) { return '<div class="kv"><span class="k">' + esc(L(k)) + '</span><span class="v ' + (cls || "") + '">' + v + "</span></div>"; }
+function nameOr(s) { return s ? esc(s) : '<span class="dim">' + esc(L("vacant")) + "</span>"; }
+function sign(n) { return n > 0 ? "+" + n : String(n); }
+function bar(label, val, max) {
+  var pct = max > 0 ? Math.max(0, Math.min(100, Math.round(100 * val / max))) : 0;
+  return '<div class="bar"><div class="t"><span>' + esc(L(label)) + "</span><span>" + val + (max === 100 ? " %" : " / " + max) +
+    '</span></div><div class="track"><div class="fill' + (pct < 35 ? " low" : "") + '" style="width:' + pct + '%"></div></div></div>';
+}
+
+function render(d) {
+  data = d;
+  TR = d.tr || {};
+  $("wrap").className = "open";
+  $("k-choose").textContent = L("choose"); $("k-tab").textContent = L("tab"); $("k-close").textContent = L("close");
+  var f = d.faction || {};
+  $("realm").textContent = f.founded && f.name ? f.name : "";
+  $("gold").innerHTML = f.founded ? esc(L("Treasury")) + " <b>" + f.gold + "</b>" : "";
+  $("ver").textContent = "Realmforge " + d.version;
+  if (city >= (d.cities || []).length) city = 0;
+  draw();
+}
+
+function draw() {
+  $("tabs").innerHTML = TABS.map(function (t) {
+    return '<div class="tab' + (t.id === tab ? " on" : "") + '" onclick="setTab(\'' + t.id + '\')">' + esc(L(t.name)) + "</div>";
+  }).join("");
+  $("main").innerHTML = tab === "cities" ? drawCities() : drawRealm();
+  var s = document.querySelector(".row.sel");
+  if (s && s.scrollIntoView) s.scrollIntoView({ block: "nearest" });
+}
+
+function drawRealm() {
+  var f = data.faction || {};
+  if (!f.present) return '<div class="col" style="flex:1"><div class="detail"><div class="note">' + esc(L("The Conquest plugin of Realmforge (Realmforge - Conquest.esp) is not loaded.")) + '</div></div></div>';
+  if (!f.founded) {
+    return '<div class="col" style="flex:1"><div class="detail"><div class="big">' + esc(L("No realm yet")) + '</div>' +
+      '<div class="note">' + esc(L("Read the book How to Start a Faction (book chest near Riverwood) to found your faction: name, troop name, banner and colour, then the races you allow.")) + '</div></div></div>';
+  }
+  var cities = (data.cities || []).filter(function (c) { return c.player; });
+  var h = '<div class="col" style="flex:1"><div class="scroll"><div class="detail">';
+  h += '<div class="big">' + esc(f.name || L("Your realm")) + "</div>";
+  h += '<div class="sub">' + esc(cities.length === 1 ? L("1 city under your rule") : F("{0} cities under your rule", cities.length)) + "</div>";
+  h += '<div class="sec">' + esc(L("Stores")) + '</div><div class="grid">' +
+    kv("Treasury (gold)", f.gold) + kv("Food", f.food) + kv("Materials", f.materials) + kv("Equipment", f.equipment) + "</div>";
+  h += '<div class="sec">' + esc(L("Territory")) + '</div><div class="grid3">' +
+    kv("Cities", f.cities) + kv("Villages", f.villages) + kv("Settlements", f.settlements) + "</div>";
+  if (!f.economy) h += '<div class="note">' + esc(L("The economy of your realm starts at the end of the founding (race selection).")) + '</div>';
+  if (cities.length) {
+    h += '<div class="sec">' + esc(L("Your cities")) + '</div>';
+    cities.forEach(function (c) {
+      h += kv(c.name, esc(F("happiness {0} %, {1} people", c.happiness, c.pop)), c.happiness < 35 ? "bad" : "");
+    });
+  }
+  return h + "</div></div></div>";
+}
+
+function drawCities() {
+  var cs = data.cities || [];
+  if (!cs.length) return '<div class="col" style="flex:1"><div class="detail"><div class="note">' + esc(L("No city data yet.")) + '</div></div></div>';
+  var h = '<div class="col" style="width:24vw"><div class="colhead">' + esc(L("Cities")) + '</div><div class="list">';
+  cs.forEach(function (c, i) {
+    h += '<div class="row' + (i === city ? " sel" : "") + (c.player ? " mine" : "") + '" onclick="pick(' + i + ')">' +
+      '<span class="grow">' + esc(c.name) + '</span><span class="meta">' + esc(c.owner || "-") + "</span></div>";
+  });
+  h += "</div></div>";
+  var c = cs[city];
+  h += '<div class="col" style="flex:1"><div class="scroll"><div class="detail">';
+  h += '<div class="big">' + esc(c.name) + "</div>";
+  h += '<div class="sub">' + esc(c.player ? L("Your city") : F("Held by {0}", c.owner || L("nobody"))) + "</div>";
+  if (!c.setup) h += '<div class="note">' + esc(L("The economy of this city is still being set up.")) + '</div>';
+  h += bar("Happiness", c.happiness, 100);
+  h += '<div class="sec">' + esc(L("Court")) + '</div><div class="grid">' +
+    kv("Jarl", nameOr(c.jarl)) + kv("Steward", nameOr(c.steward)) + kv("Housecarl", nameOr(c.housecarl)) + kv("Court mage", nameOr(c.mage)) + "</div>";
+  h += '<div class="sec">' + esc(L("People")) + '</div><div class="grid">' +
+    kv("Population", c.pop + " / " + c.popMax) + kv("Commoners", c.commoners) +
+    kv("Workers", c.workers + " / " + c.workersMax) + kv("Unemployed", c.unemployed, c.unemployed > 0 ? "bad" : "") +
+    kv("Guards", c.guards + " / " + c.guardsMax, c.guards < c.guardsMax / 2 ? "bad" : "") +
+    kv("Food shortfall", c.foodDeficit, c.foodDeficit > 0 ? "bad" : "") + "</div>";
+  h += '<div class="sec">' + esc(L("Treasury")) + '</div><div class="grid">' +
+    kv("Income tax", Math.round(c.taxRate * 100) + " %") + kv("Housing tax", c.housingTax) +
+    kv("Taxes collected", c.incomeTax, "good") + kv("Wages paid", c.wages) + "</div>";
+  var p = c.prod;
+  h += '<div class="sec">' + esc(L("Production per day")) + '</div><div class="grid3">' +
+    kv("Farms", sign(p.farm)) + kv("Hunting (food)", sign(p.hunting)) + kv("Fishing", sign(p.fishing)) +
+    kv("Mines", sign(p.mine)) + kv("Lumber", sign(p.lumber)) + kv("Hunting (hides)", sign(p.huntingMat)) + "</div>";
+  var b = c.bld;
+  h += '<div class="sec">' + esc(L("Buildings")) + '</div><div class="grid3">' +
+    kv("Farms", b.farms) + kv("Hunting lodges", b.hunting) + kv("Fisheries", b.fishing) +
+    kv("Logging camps", b.camps) + kv("Mines", b.mines) + kv("Lumber mills", b.mills) +
+    kv("Tanneries", b.tanneries) + kv("Smelters", b.smelters) + kv("Cookeries", b.cookeries) +
+    kv("Blacksmiths", b.smiths) + kv("Shops", b.shops) + kv("Houses", b.houses) + "</div>";
+  h += '<div class="sec">' + esc(L("Military")) + '</div><div class="grid">' +
+    kv("Barracks level", c.barracks) + kv("Military personnel", c.personnel) +
+    kv("Regiments at home", c.regHome) + kv("Regiments deployed", c.regOut) + "</div>";
+  return h + "</div></div></div>";
+}
+
+function setTab(id) { tab = id; draw(); if (window.rfRefresh) window.rfRefresh(""); }
+function pick(i) { city = i; draw(); }
+function nav(a) {
+  if (!data) return;
+  var ti = 0;
+  TABS.forEach(function (t, i) { if (t.id === tab) ti = i; });
+  if (a === "left") setTab(TABS[(ti + TABS.length - 1) % TABS.length].id);
+  else if (a === "right") setTab(TABS[(ti + 1) % TABS.length].id);
+  else if (tab === "cities" && data.cities && data.cities.length) {
+    var n = data.cities.length;
+    if (a === "up") pick((city + n - 1) % n);
+    else if (a === "down") pick((city + 1) % n);
+  }
+}
+// Prisma UI: the keyboard reaches the page (under Magelight UI the key shim sends rfKey to the DLL, which calls nav)
+var KEYS = { ArrowUp: "up", KeyW: "up", ArrowDown: "down", KeyS: "down", ArrowLeft: "left", KeyA: "left", KeyQ: "left",
+             ArrowRight: "right", KeyD: "right" };
+document.addEventListener("keydown", function (e) {
+  var a = KEYS[e.code];
+  if (a) { e.preventDefault(); nav(a); }
+});
+document.addEventListener("wheel", function (e) {
+  if (tab !== "cities" || e.target.closest(".scroll")) return;
+  nav(e.deltaY < 0 ? "up" : "down");
+}, { passive: true });
+</script>
+</body>
+</html>
