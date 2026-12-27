@@ -143,6 +143,7 @@ function drawRealm() {
   var h = '<div class="col" style="flex:1"><div class="scroll"><div class="detail">';
   h += '<div class="big">' + esc(f.name || L("Your realm")) + "</div>";
   h += '<div class="sub">' + esc(cities.length === 1 ? L("1 city under your rule") : F("{0} cities under your rule", cities.length)) + "</div>";
+  if (f.consort) h += '<div class="sub">' + esc(F("At your side: {0}", f.consort)) + "</div>";
   h += '<div class="sec">' + esc(L("Stores")) + '</div><div class="grid">' +
     kv("Treasury (gold)", f.gold) + kv("Food", f.food) + kv("Materials", f.materials) + kv("Equipment", f.equipment) + "</div>";
   h += '<div class="sec">' + esc(L("Territory")) + '</div><div class="grid3">' +

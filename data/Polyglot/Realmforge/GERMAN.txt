@@ -93,3 +93,4 @@ Enemy recovery time	Erholungszeit der Feinde
 Game hours an enemy army needs to recover after a battle.	Spielstunden, die ein feindliches Heer nach einer Schlacht zur Erholung braucht.
 Enemy respawn time	Nachrückzeit der Feinde
 Game hours until defeated enemy troops are replaced.	Spielstunden, bis besiegte feindliche Truppen ersetzt werden.
+At your side: {0}	An deiner Seite: {0}

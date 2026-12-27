@@ -134,6 +134,23 @@ namespace RF::CoSData
 		return dh && dh->LookupModByName(CoSPlugin());
 	}
 
+	// Heartbound (optional): the player's consort, highest bond. Soft: export looked up once, empty without Heartbound.
+	std::string ConsortName()
+	{
+		using Fn = std::uint32_t (*)();
+		static Fn fn = [] {
+			auto m = GetModuleHandleA("HerzensbandCore.dll");
+			return m ? reinterpret_cast<Fn>(GetProcAddress(m, "Heartbound_GetConsort")) : nullptr;
+		}();
+		if (!fn) return {};
+		const auto id = fn();
+		auto who = id ? RE::TESForm::LookupByID(id) : nullptr;
+		if (!who) return {};
+		if (auto a = who->As<RE::Actor>()) return a->GetDisplayFullName() ? a->GetDisplayFullName() : "";
+		if (auto n = who->As<RE::TESNPC>()) return n->GetName();
+		return {};
+	}
+
 	std::string FactionJson()
 	{
 		if (!Present()) return R"({"present":false})";
@@ -142,11 +159,11 @@ namespace RF::CoSData
 		auto econ = Bound(Form(kPlayerFaction), "CS_FactionManagementEconomy");
 		const auto h = econ ? econ->GetHandle() : 0;
 		return std::format(
-			R"({{"present":true,"founded":{},"name":"{}","economy":{},"gold":{},"food":{},"materials":{},"equipment":{},"cities":{},"villages":{},"settlements":{}}})",
+			R"({{"present":true,"founded":{},"name":"{}","economy":{},"gold":{},"food":{},"materials":{},"equipment":{},"cities":{},"villages":{},"settlements":{},"consort":"{}"}})",
 			founded ? "true" : "false", JsonEsc(FactionName(h)), econ && Object(econ, "StorageTreasury") ? "true" : "false",
 			Count(Ref(Object(econ, "StorageTreasury")), true), Count(Ref(Object(econ, "StorageFood")), false),
 			Count(Ref(Object(econ, "StorageMaterials")), false), Count(Ref(Object(econ, "StorageEquipment")), false),
-			Len(econ, "Cities"), Len(econ, "Villages"), Len(econ, "Settlements"));
+			Len(econ, "Cities"), Len(econ, "Villages"), Len(econ, "Settlements"), JsonEsc(ConsortName()));
 	}
 
 	std::string CitiesJson()
