@@ -4,7 +4,7 @@
 namespace RF::UI
 {
 	void Init();              // kDataLoaded
-	bool Available();         // a UI host is installed and the page is ready
+	bool Available();         // a UI host is installed (the page is created at the first opening)
 	bool Open();              // false when no UI host / page not ready
 	void Close();
 	bool IsOpen();

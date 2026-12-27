@@ -18,6 +18,11 @@ namespace RF::UI
 		std::atomic_bool            g_ready{ false };
 		std::atomic_bool            g_open{ false };
 		std::atomic_int             g_hotkey{ -1 };
+		std::atomic_bool            g_openWhenReady{ false };  // the first Open() creates the view and opens it once the page is loaded
+		void ShowNow();
+		void OnRefresh(const char*);
+		void OnKey(const char*);
+		void OnClose(const char*);
 
 		void Render()
 		{
@@ -100,6 +105,34 @@ namespace RF::UI
 			if (g_prisma) g_prisma->Hide(v);
 			g_ready = true;
 			logger::info("realm window ready");
+			if (g_openWhenReady.exchange(false)) SKSE::GetTaskInterface()->AddTask([] { ShowNow(); });
+		}
+
+		// The view is created on the first opening, in the running game on the main thread - not at kDataLoaded:
+		// two Prisma/Magelight views created while the engine's job threads load (Legende does the same there) are
+		// the suspect of two crashes at the first start (EXCEPTION_BREAKPOINT in a job thread, 27.12.).
+		void CreateViewNow()
+		{
+			if (g_view || !g_prisma) return;
+			g_view = g_prisma->CreateView("Realmforge/realm.html", OnDomReady);
+			g_prisma->Hide(g_view);
+			g_prisma->RegisterJSListener(g_view, "rfRefresh", OnRefresh);
+			g_prisma->RegisterJSListener(g_view, "rfKey", OnKey);
+			g_prisma->RegisterJSListener(g_view, "rfClose", OnClose);
+			logger::info("realm window created on {}", UIHost::Name());
+		}
+
+		void ShowNow()
+		{
+			if (g_open || !g_ready) return;
+			Render();
+			g_prisma->Show(g_view);
+			if (!g_prisma->Focus(g_view, true) && UIHost::IsMagelight()) {
+				g_prisma->Hide(g_view);
+				RE::DebugNotification(Loc::T("Another menu is open - close it first.").c_str());
+				return;
+			}
+			g_open = true;
 		}
 
 		// the page asks for fresh data (tab change)
@@ -134,17 +167,12 @@ namespace RF::UI
 			logger::info("neither Prisma UI nor Magelight UI installed - no realm window");
 			return;
 		}
-		g_view = g_prisma->CreateView("Realmforge/realm.html", OnDomReady);
-		g_prisma->Hide(g_view);
-		g_prisma->RegisterJSListener(g_view, "rfRefresh", OnRefresh);
-		g_prisma->RegisterJSListener(g_view, "rfKey", OnKey);
-		g_prisma->RegisterJSListener(g_view, "rfClose", OnClose);
-		logger::info("realm window runs on {}", UIHost::Name());
+		logger::info("realm window will run on {} (view created at the first opening)", UIHost::Name());
 		static Input input;
 		if (auto mgr = RE::BSInputDeviceManager::GetSingleton()) mgr->AddEventSink(&input);
 	}
 
-	bool Available() { return g_prisma && g_view && g_ready; }
+	bool Available() { return g_prisma != nullptr; }
 
 	bool IsOpen() { return g_open; }
 
@@ -153,14 +181,12 @@ namespace RF::UI
 		if (!Available()) return false;
 		SKSE::GetTaskInterface()->AddTask([] {
 			if (g_open) return;
-			Render();
-			g_prisma->Show(g_view);
-			if (!g_prisma->Focus(g_view, true) && UIHost::IsMagelight()) {
-				g_prisma->Hide(g_view);
-				RE::DebugNotification(Loc::T("Another menu is open - close it first.").c_str());
+			if (!g_ready) {  // first opening: create the page, it opens itself when loaded
+				g_openWhenReady = true;
+				CreateViewNow();
 				return;
 			}
-			g_open = true;
+			ShowNow();
 		});
 		return true;
 	}
