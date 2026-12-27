@@ -153,6 +153,12 @@ namespace RF::UI
 			const auto  c = s.rfind(':');
 			if (c == std::string::npos || s.substr(c + 1) != "1") return;
 			std::string a = s.substr(0, c);
+			if (a.size() > 2 && a.compare(0, 2, "dx") == 0) {  // a key as DirectX scan code: only the MCM hotkey matters (closes)
+				int code = 0;
+				try { code = std::stoi(a.substr(2)); } catch (...) { return; }
+				if (code > 0 && code == g_hotkey) SKSE::GetTaskInterface()->AddTask([] { DoClose(); });
+				return;
+			}
 			if (a == "wheelup") a = "up";
 			else if (a == "wheeldown") a = "down";
 			if (a == "back") SKSE::GetTaskInterface()->AddTask([] { DoClose(); });

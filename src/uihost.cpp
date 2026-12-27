@@ -42,8 +42,13 @@ ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',KeyQ:'left',
 Escape:'back',Backspace:'back',Tab:'back'};
 function typing(t){ return t && t.offsetParent !== null && (t.tagName==='INPUT' || t.tagName==='TEXTAREA' || t.isContentEditable); }
 function skip(e){ return e.code !== 'Escape' && typing(e.target); }
+var DXL = ',Escape,Digit1,Digit2,Digit3,Digit4,Digit5,Digit6,Digit7,Digit8,Digit9,Digit0,Minus,Equal,Backspace,Tab,KeyQ,KeyW,KeyE,KeyR,KeyT,KeyY,KeyU,KeyI,KeyO,KeyP,BracketLeft,BracketRight,Enter,ControlLeft,KeyA,KeyS,KeyD,KeyF,KeyG,KeyH,KeyJ,KeyK,KeyL,Semicolon,Quote,Backquote,ShiftLeft,Backslash,KeyZ,KeyX,KeyC,KeyV,KeyB,KeyN,KeyM,Comma,Period,Slash,ShiftRight,NumpadMultiply,AltLeft,Space,CapsLock,F1,F2,F3,F4,F5,F6,F7,F8,F9,F10,NumLock,ScrollLock,Numpad7,Numpad8,Numpad9,NumpadSubtract,Numpad4,Numpad5,Numpad6,NumpadAdd,Numpad1,Numpad2,Numpad3,Numpad0,NumpadDecimal,,,IntlBackslash,F11,F12'.split(',');
+var DX = {NumpadEnter:156,ControlRight:157,NumpadDivide:181,AltRight:184,Home:199,PageUp:201,End:207,PageDown:209,Insert:210,Delete:211};
+DXL.forEach(function(c, i){ if (c) DX[c] = i; });
 function send(a, p){ if (window.rfKey) window.rfKey(a + ':' + (p ? 1 : 0)); }
 window.addEventListener('keydown', function(e){
+  // every key also as its DirectX scan code (dx37 = K): the DLL closes the window when it is the MCM hotkey
+  if (!e.repeat && DX[e.code] && !skip(e)) send('dx' + DX[e.code], true);
   var k = K[e.code]; if (!k || skip(e) || e.ctrlKey || e.altKey || e.metaKey) return;
   e.preventDefault(); e.stopPropagation(); if (!e.repeat) send(k, true);
 }, true);

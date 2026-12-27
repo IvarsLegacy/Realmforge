@@ -63,8 +63,13 @@ namespace Polyglot
 	{
 		Request r;
 		r.version = minVersion;
+		// direct export first (Realmforge addition): works whatever the plugin load order. The SKSE message below only
+		// reaches Polyglot from plugins loaded before Polyglot.dll (its nullptr-sender listener is made in SKSEPluginLoad).
+		if (auto mod = GetModuleHandleA("Polyglot.dll"))
+			if (auto fn = reinterpret_cast<void* (*)(std::uint32_t)>(GetProcAddress(mod, "Polyglot_GetInterface")))
+				r.result = fn(minVersion);
 		auto* msg = SKSE::GetMessagingInterface();
-		if (!msg || !msg->Dispatch(kRequest, &r, sizeof(r), kPluginName) || !r.result) return nullptr;
+		if (!r.result && (!msg || !msg->Dispatch(kRequest, &r, sizeof(r), kPluginName) || !r.result)) return nullptr;
 		auto* api = static_cast<IV1*>(r.result);
 		return api->Version() >= minVersion ? api : nullptr;
 	}

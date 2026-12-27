@@ -164,7 +164,7 @@ function drawCities() {
   var h = '<div class="col" style="width:24vw"><div class="colhead">' + esc(L("Cities")) + '</div><div class="list">';
   cs.forEach(function (c, i) {
     h += '<div class="row' + (i === city ? " sel" : "") + (c.player ? " mine" : "") + '" onclick="pick(' + i + ')">' +
-      '<span class="grow">' + esc(c.name) + '</span><span class="meta">' + esc(c.owner || "-") + "</span></div>";
+      '<span class="grow">' + esc(c.name) + '</span><span class="meta">' + esc(c.owner || (c.player ? ((data.faction && data.faction.name) || L("Your realm")) : "-")) + "</span></div>";
   });
   h += "</div></div>";
   var c = cs[city];
