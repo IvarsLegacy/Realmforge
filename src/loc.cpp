@@ -23,8 +23,7 @@ namespace RF::Loc
 			logger::info("Polyglot not installed - English texts");
 			return;
 		}
-		// the MCM page reads its texts through Polyglot at runtime, nothing needs a restart
-		g_tf->Register(kMod, "Realmforge", "", OnLanguage, nullptr);
+		g_tf->Register(kMod, "Realmforge", "mcm", OnLanguage, nullptr);  // MCM labels are $ keys: they change after a restart
 		logger::info("registered with Polyglot");
 	}
 

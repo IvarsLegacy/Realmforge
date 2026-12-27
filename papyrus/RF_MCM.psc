@@ -1,6 +1,6 @@
 Scriptname RF_MCM extends SKI_ConfigBase
-{Realmforge settings (SkyUI MCM; MCM Replacer saves them and keeps profiles). Texts through Polyglot (Realmforge.T),
-so a language change shows the next time the menu opens. The DLL calls OnGameReload after every load.}
+{Realmforge settings (SkyUI MCM; MCM Replacer saves them and keeps profiles). Page names and labels are fixed $ keys
+(Interface\Translations\Realmforge_<LANGUAGE>.txt; MCM Replacer saves by page + label), info texts go through Polyglot. The DLL calls OnGameReload after every load.}
 
 ; Realmforge
 Int Hotkey = -1
@@ -28,8 +28,8 @@ EndFunction
 Function Setup()
 	ModName = "Realmforge"
 	Pages = new String[2]
-	Pages[0] = T("Realm")
-	Pages[1] = T("Battles and war")
+	Pages[0] = "$RF_PageRealm"
+	Pages[1] = "$RF_PageWar"
 	SizeValues = new Int[4]
 	SizeValues[0] = 5
 	SizeValues[1] = 10
@@ -88,25 +88,25 @@ EndFunction
 Event OnPageReset(String a_page)
 	SetCursorFillMode(TOP_TO_BOTTOM)
 	If a_page == "" || a_page == Pages[0]
-		AddHeaderOption(T("Realm window"), 0)
-		AddKeyMapOptionST("RF_Hotkey", T("Hotkey for the realm window"), Hotkey, OPTION_FLAG_WITH_UNMAP)
-		AddTextOptionST("RF_Open", T("The lesser power Realm opens it too."), "", 0)
+		AddHeaderOption("$RF_HeadWindow", 0)
+		AddKeyMapOptionST("RF_Hotkey", "$RF_Hotkey", Hotkey, OPTION_FLAG_WITH_UNMAP)
+		AddTextOptionST("RF_Open", "$RF_PowerNote", "", 0)
 		AddEmptyOption()
-		AddHeaderOption(T("Legende"), 0)
+		AddHeaderOption("$RF_HeadLegende", 0)
 		Int flags = OPTION_FLAG_NONE
 		If !Realmforge.HasLegende()
 			flags = OPTION_FLAG_DISABLED
 		EndIf
-		AddToggleOptionST("RF_Legende", T("Report deeds as a ruler to Legende"), LegendeOn, flags)
-		AddSliderOptionST("RF_Standing", T("Effect of standing on happiness"), StandingStrength, "{0}", flags)
+		AddToggleOptionST("RF_Legende", "$RF_Legende", LegendeOn, flags)
+		AddSliderOptionST("RF_Standing", "$RF_Standing", StandingStrength, "{0}", flags)
 	ElseIf a_page == Pages[1]
-		AddHeaderOption(T("Battles"), 0)
-		AddMenuOptionST("RF_BattleSize", T("Battle size (soldiers per side)"), GlobalText(kBattleSize, SizeValues, ""), 0)
-		AddMenuOptionST("RF_BattleSpeed", T("Reinforcement speed"), GlobalText(kBattleSpeed, SpeedValues, "x"), 0)
+		AddHeaderOption("$RF_HeadBattles", 0)
+		AddMenuOptionST("RF_BattleSize", "$RF_BattleSize", GlobalText(kBattleSize, SizeValues, ""), 0)
+		AddMenuOptionST("RF_BattleSpeed", "$RF_BattleSpeed", GlobalText(kBattleSpeed, SpeedValues, "x"), 0)
 		AddEmptyOption()
-		AddHeaderOption(T("War"), 0)
-		AddMenuOptionST("RF_Recovery", T("Enemy recovery time"), GlobalText(kEnemyRecovery, HourValues, " h"), 0)
-		AddMenuOptionST("RF_Respawns", T("Enemy respawn time"), GlobalText(kEnemyRespawns, HourValues, " h"), 0)
+		AddHeaderOption("$RF_HeadWar", 0)
+		AddMenuOptionST("RF_Recovery", "$RF_Recovery", GlobalText(kEnemyRecovery, HourValues, " h"), 0)
+		AddMenuOptionST("RF_Respawns", "$RF_Respawns", GlobalText(kEnemyRespawns, HourValues, " h"), 0)
 	EndIf
 EndEvent
 

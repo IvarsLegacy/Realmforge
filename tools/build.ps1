@@ -61,6 +61,8 @@ try {
     Copy-Item "$proj\view\Realmforge\*.html" "$pkg\PrismaUI\views\Realmforge\"
     robocopy "$proj\data\Polyglot" "$pkg\SKSE\Plugins\Polyglot" /E /NFL /NDL /NJH /NJS /NP | Out-Null  # translations (Polyglot)
     if ($LASTEXITCODE -ge 8) { throw 'COPY Polyglot FAILED' }
+    robocopy "$proj\data\Interface" "$pkg\Interface" /E /NFL /NDL /NJH /NJS /NP | Out-Null  # MCM labels ($ keys)
+    if ($LASTEXITCODE -ge 8) { throw 'COPY Interface FAILED' }
     Copy-Item "$proj\LICENSE" "$pkg\Realmforge - LICENSE.txt"
     Copy-Item "$proj\README.md" "$pkg\Realmforge - README.txt"
     # 4b. the whole ported Conquest of Skyrim goes INTO the Realmforge package (the old CoS mod gets removed, 25.12.:
