@@ -25,7 +25,7 @@ Held by {0}	Im Besitz von {0}
 nobody	niemandem
 vacant	unbesetzt
 No realm yet	Noch kein Reich
-Read the book How to Start a Faction (book chest near Riverwood) to found your faction: name, troop name, banner and colour, then the races you allow.	Lies das Buch „How to Start a Faction“ (Bücherkiste bei Flusswald), um deine Fraktion zu gründen: Name, Name der Truppen, Banner und Farbe, danach die erlaubten Völker.
+Read the book How to Start a Faction (book chest near Riverwood) to found your faction: name, troop name, banner and colour, then the races you allow.	Lies das Buch "How to Start a Faction" (Bücherkiste bei Flusswald), um deine Fraktion zu gründen: Name, Name der Truppen, Banner und Farbe, danach die erlaubten Völker.
 The economy of your realm starts at the end of the founding (race selection).	Die Wirtschaft deines Reichs startet am Ende der Gründung (Wahl der Völker).
 The Conquest plugin of Realmforge (Realmforge - Conquest.esp) is not loaded.	Das Conquest-Plugin von Realmforge (Realmforge - Conquest.esp) ist nicht geladen.
 No city data yet.	Noch keine Stadtdaten.
@@ -70,14 +70,14 @@ Barracks level	Stufe der Kaserne
 Military personnel	Soldaten
 Regiments at home	Regimenter daheim
 Regiments deployed	Regimenter im Einsatz
-Another menu is open - close it first.	Ein anderes Menü ist offen – schließ es zuerst.
+Another menu is open - close it first.	Ein anderes Menü ist offen - schließ es zuerst.
 Realmforge needs Prisma UI or Magelight UI for its window.	Realmforge braucht Prisma UI oder Magelight UI für sein Fenster.
 Battles and war	Schlachten und Krieg
 Realm window	Reichsfenster
 Hotkey for the realm window	Taste für das Reichsfenster
-A key that opens and closes the realm window. Unmapped: only the lesser power Realm opens it.	Eine Taste, die das Reichsfenster öffnet und schließt. Ohne Belegung öffnet es nur die niedere Kraft „Reich“.
-The lesser power Realm opens it too.	Die niedere Kraft „Reich“ öffnet es auch.
-Realm is in the Powers section of your magic menu.	„Reich“ steht im Magiemenü unter Kräfte.
+A key that opens and closes the realm window. Unmapped: only the lesser power Realm opens it.	Eine Taste, die das Reichsfenster öffnet und schließt. Ohne Belegung öffnet es nur die niedere Kraft "Reich".
+The lesser power Realm opens it too.	Die niedere Kraft "Reich" öffnet es auch.
+Realm is in the Powers section of your magic menu.	"Reich" steht im Magiemenü unter Kräfte.
 Legende	Legende
 Report deeds as a ruler to Legende	Taten als Herrscher an Legende melden
 Founding your realm, taking cities, becoming jarl, executing or pardoning prisoners and changing taxes count for your reputation in Legende. Off: Legende hears nothing from Realmforge.	Reichsgründung, eroberte Städte, der Aufstieg zum Jarl, hingerichtete oder begnadigte Gefangene und geänderte Steuern zählen für deinen Ruf in Legende. Aus: Legende erfährt nichts von Realmforge.
