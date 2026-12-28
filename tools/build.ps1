@@ -89,6 +89,16 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'OWN ASSETS FAILED' }
     robocopy "$proj\assets-own" $pkg /E /NFL /NDL /NJH /NJS /NP | Out-Null
     if ($LASTEXITCODE -ge 8) { throw 'COPY own assets FAILED' }
+    # 4b3. faces exported anew in the Creation Kit (28.12., Ctrl+F4 against vanilla heads, art-src\facegen-neu): 89 NPCs.
+    #      They replace Galvatron's set; 88 of his files belong to no NPC of the plugin, the CS_Race* actors are
+    #      CharGen face presets, for which the CK writes no FaceGen.
+    foreach ($fg in @(@("meshes\actors\character\FaceGenData\FaceGeom", "FaceGeom"), @("textures\actors\character\FaceGenData\FaceTint", "FaceTint"))) {
+        $dst = "$pkg\$($fg[0])\conquerskyrim.esp"
+        if (Test-Path $dst) { Remove-Item -Recurse -Force $dst }
+        New-Item -ItemType Directory -Force $dst | Out-Null
+        Copy-Item "$proj\art-src\facegen-neu\$($fg[1])\Realmforge - Conquest.esp\*" $dst
+        if ((Get-ChildItem $dst -File).Count -ne 89) { throw "FaceGen $($fg[1]): not 89 files" }
+    }
     Copy-Item "$proj\build-papyrus-cos\*.pex" "$pkg\scripts\" -Force
     Copy-Item "$proj\papyrus-cos\*.psc" "$pkg\scripts\Source\" -Force
     Copy-Item "$proj\papyrus-cos\README-CoS-Port.txt" "$pkg\Conquest of Skyrim - Rights and Changes.txt"
@@ -109,6 +119,11 @@ try {
     robocopy $pkg $rpkg /E /NFL /NDL /NJH /NJS /NP | Out-Null
     if ($LASTEXITCODE -ge 8) { throw 'COPY release FAILED' }
     Rename-Item "$rpkg\conquerskyrim.esp" $relName
+    # header 1.71 (newer Creation Kit) is not loaded by Skyrim 1.5.97 without BEES (test copy 28.12.: plugin missing,
+    # with 1.70 loaded and all bridges found). The plugin uses no extended ESL range, so 1.70 is exact.
+    $b = [IO.File]::ReadAllBytes("$rpkg\$relName")
+    if ([Text.Encoding]::ASCII.GetString($b, 24, 4) -ne 'HEDR') { throw 'no HEDR' }
+    [BitConverter]::GetBytes([single]1.7).CopyTo($b, 30); [IO.File]::WriteAllBytes("$rpkg\$relName", $b)
     foreach ($fg in @("meshes\actors\character\FaceGenData\FaceGeom", "textures\actors\character\FaceGenData\FaceTint")) {
         Rename-Item "$rpkg\$fg\conquerskyrim.esp" $relName
     }

@@ -201,6 +201,7 @@ def make_banners():
         dirt = np.asarray(Image.fromarray((dirt * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC), np.float32)[..., None] / 255
         rgb = rgb * (1 - dirt)
         out = cloth.copy(); out[:, x0:, :3] = rgb[:, x0:]
+        out[..., 3] = 1.0   # Skyrim's alpha here is a soft wear map, not a hole mask: in game it shows as grey spots (test 28.12.)
         save_dds(BANNER_DIR + 'rf_banner%02d.dds' % i, out, 'BC3_UNORM')
     return ds
 
