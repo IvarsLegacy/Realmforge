@@ -1,4 +1,4 @@
-Realmforge 0.1.0
+﻿Realmforge 0.1.0
 ================
 Copyright (C) 2026 LencevioX
 
@@ -18,7 +18,7 @@ Requirements
 
 Optional, detected at runtime (no hard masters)
 - SkyUI or MCM Replacer: settings menu "Realmforge" (MCM Replacer saves the settings and keeps profiles)
-- Polyglot: the window, the settings menu and the messages in your language; German is included
+- Polyglot (https://www.nexusmods.com/skyrimspecialedition/mods/206007): the window, the settings menu and the messages in your language; German is included
 - Legende 1.3.0 or newer: your deeds as a ruler count for your reputation in each hold, and Legende knows who rules
   where. Your standing in a hold in turn makes your cities there happier or angrier.
 - Heartbound: hears your deeds as a ruler (mod event "Realmforge_Deed")
@@ -73,7 +73,7 @@ Rights and license
   (see "Realmforge - LICENSE.txt"). Source: https://github.com/IvarsLegacy/Realmforge
 - The Conquest of Skyrim material (Realmforge - Conquest.esp, CS_* scripts, meshes, textures, sounds, music) is
   (c) Galvatron304, released by him for others' own versions. It is NOT under the GPL.
-- Not included: the war camp tents by Simdrew and the banners by Incaendo that the original used.
+- Not included: the war camp tents by Simdrew and the banners by Incaendo that the original used. Realmforge brings its own: 12 tent colours from Skyrim's imperial tents and 62 heraldic banners (tools/own_assets.py).
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
 License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later

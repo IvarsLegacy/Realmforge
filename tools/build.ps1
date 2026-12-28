@@ -67,7 +67,7 @@ try {
     Copy-Item "$proj\README.md" "$pkg\Realmforge - README.txt"
     # 4b. the whole ported Conquest of Skyrim goes INTO the Realmforge package (the old CoS mod gets removed, 25.12.:
     #     an overlay would leave every file it does not replace). Base: upstream Patreon "Current", then our changed
-    #     scripts on top. Third-party assets (tents Simdrew, banners Incaendo) are NOT in it, see 4c.
+    #     scripts on top. The tents (Simdrew) and banners (Incaendo) are NOT in it; own replacements come in 4b2.
     $cos = "$proj\upstream\Conquest of Skyrim Current"
     $third = @("$cos\meshes\conquest of skyrim\tents", "$cos\meshes\conquest of skyrim\banners",
                "$cos\textures\conquest of skyrim\tents", "$cos\textures\conquest of skyrim\banners")
@@ -82,6 +82,13 @@ try {
         Copy-Item "$old\scripts\$s.pex" "$pkg\scripts\"
         if ($s -ne 'cs_tif__0508664f') { Copy-Item "$old\scripts\source\$s.psc" "$pkg\scripts\Source\" }
     }
+    # 4b2. own tents and banners (28.12., user: no third-party mods as requirement). Fills every model path the
+    #      plugin has for them: Skyrim's own tents and banner, recoloured, plus our heraldry; Galvatron's holdable
+    #      banners and map flags with their texture paths moved to ours. See tools\own_assets.py.
+    py -3.11 "$proj\tools\own_assets.py"
+    if ($LASTEXITCODE -ne 0) { throw 'OWN ASSETS FAILED' }
+    robocopy "$proj\assets-own" $pkg /E /NFL /NDL /NJH /NJS /NP | Out-Null
+    if ($LASTEXITCODE -ge 8) { throw 'COPY own assets FAILED' }
     Copy-Item "$proj\build-papyrus-cos\*.pex" "$pkg\scripts\" -Force
     Copy-Item "$proj\papyrus-cos\*.psc" "$pkg\scripts\Source\" -Force
     Copy-Item "$proj\papyrus-cos\README-CoS-Port.txt" "$pkg\Conquest of Skyrim - Rights and Changes.txt"
@@ -112,22 +119,11 @@ try {
     & 'C:\Program Files\7-Zip\7z.exe' a -tzip -mx=5 $rzip "$rpkg\*" | Out-Null
     if ($LASTEXITCODE -ne 0) { throw 'RELEASE ZIP FAILED' }
 
-    # 4c. LOCAL ONLY, never publish: the third-party tents and banners, so the test game is not missing models.
-    $lpkg = "$proj\package\Realmforge-Fremdassets-NUR-LOKAL"
-    if (Test-Path $lpkg) { Remove-Item -Recurse -Force $lpkg }
-    foreach ($d in $third) {
-        $rel = $d.Substring($cos.Length + 1)
-        robocopy $d "$lpkg\$rel" /E /NFL /NDL /NJH /NJS /NP | Out-Null
-        if ($LASTEXITCODE -ge 8) { throw "COPY $rel FAILED" }
+    # 4c. no third-party pack any more (28.12.): the own tents and banners in 4b2 replace Simdrew's and Incaendo's.
+    #     No file of the packages may name or be one of their textures.
+    foreach ($p in @($pkg, $rpkg)) {
+        if (Get-ChildItem -Recurse $p -Directory | Where-Object { $_.Name -match '^incaendo$' }) { throw "incaendo folder in $p" }
+        if (Test-Path "$p\textures\conquest of skyrim\tents") { throw "third-party tent textures in $p" }
     }
-    # The Incaendo banner TEXTURES exist only in 0.3.9 (Current has none), yet Current's banner and map-flag meshes
-    # use them (59 files, textures\incaendo\banners). Without them the test game shows missing textures (26.12.).
-    robocopy "$proj\upstream\Conquest of Skyrim 0.3.9\textures\incaendo" "$lpkg\textures\incaendo" /E /NFL /NDL /NJH /NJS /NP | Out-Null
-    if ($LASTEXITCODE -ge 8) { throw 'COPY incaendo textures FAILED' }
-    Set-Content "$lpkg\Realmforge-Fremdassets - NICHT VEROEFFENTLICHEN.txt" "Zelte (Simdrew) und Banner samt Banner-Texturen (Incaendo, Nexus SE 17604) aus Conquest of Skyrim 0.3.9 und Current. Nicht von Galvatron freigegeben. Nur fuer den eigenen Test, nie hochladen." -Encoding utf8
-    $lzip = "$proj\package\Realmforge-Fremdassets-NUR-LOKAL-$version.zip"
-    if (Test-Path $lzip) { Remove-Item $lzip }
-    & 'C:\Program Files\7-Zip\7z.exe' a -tzip -mx=3 $lzip "$lpkg\*" | Out-Null
-    $czip = $lzip
-    Get-Item $zip, $czip | Select-Object FullName, Length, LastWriteTime
+    Get-Item $zip, $rzip | Select-Object FullName, Length, LastWriteTime
 } finally { Pop-Location }

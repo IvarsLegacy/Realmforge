@@ -20,3 +20,6 @@
 /tools/facegen-npc-liste.txt
 /tools/cos_audit.py
 __pycache__/
+
+assets-own/
+assets-own-preview.jpg

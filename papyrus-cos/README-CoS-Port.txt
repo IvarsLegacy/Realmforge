@@ -1,4 +1,4 @@
-Realmforge - Conquest of Skyrim material: rights and changes
+﻿Realmforge - Conquest of Skyrim material: rights and changes
 
 What this is
   Realmforge contains the whole Conquest of Skyrim by Galvatron304 (plugin, scripts, meshes, textures, sounds),
@@ -31,4 +31,4 @@ Rights
   Conquest of Skyrim (c) Galvatron304. In his post "Thank you (The Final Post)" (Patreon, 1 September 2025)
   he released the source code and all material for others to make their own version of the mod.
   These files are NOT under the GPL of Realmforge.dll. Not included: the war camp tents by Simdrew and the
-  banners by Incaendo.
+  banners by Incaendo; Realmforge replaces them with its own (Skyrim's tents recoloured, own heraldry).
