@@ -19,9 +19,9 @@ Requirements
 Optional, detected at runtime (no hard masters)
 - SkyUI or MCM Replacer: settings menu "Realmforge" (MCM Replacer saves the settings and keeps profiles)
 - Polyglot (https://www.nexusmods.com/skyrimspecialedition/mods/206007): the window, the settings menu and the messages in your language; German is included
-- Legende 1.3.0 or newer: your deeds as a ruler count for your reputation in each hold, and Legende knows who rules
+- Legende 1.3.0 or newer (https://www.nexusmods.com/skyrimspecialedition/mods/204665): your deeds as a ruler count for your reputation in each hold, and Legende knows who rules
   where. Your standing in a hold in turn makes your cities there happier or angrier.
-- Heartbound: hears your deeds as a ruler (mod event "Realmforge_Deed")
+- Heartbound 1.2.7 or newer (https://www.nexusmods.com/skyrimspecialedition/mods/204498): hears your deeds as a ruler (mod event "Realmforge_Deed")
 
 Installation
 - Remove Conquest of Skyrim first (both 0.3.9 and Current). Realmforge contains all of it.
