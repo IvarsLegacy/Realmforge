@@ -24,7 +24,11 @@ namespace RF
 	inline RE::BSScript::IVirtualMachine* PapyrusVM()
 	{
 		auto vm = RE::SkyrimVM::GetSingleton();
+#ifdef REALMFORGE_BUILD17
+		return vm ? vm->GetVMRuntimeData().impl.get() : nullptr;  // CommonLibSSE-NG 22.x: the member moved for 1.7
+#else
 		return vm ? vm->impl.get() : nullptr;
+#endif
 	}
 
 	// The ported Conquest of Skyrim plugin. Released as "Realmforge - Conquest.esp"; the old name conquerskyrim.esp is still

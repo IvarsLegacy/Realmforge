@@ -129,7 +129,11 @@ namespace RF::UI
 			g_prisma->Show(g_view);
 			if (!g_prisma->Focus(g_view, true) && UIHost::IsMagelight()) {
 				g_prisma->Hide(g_view);
+#ifdef REALMFORGE_BUILD17
+				RE::SendHUDMessage::ShowHUDMessage(Loc::T("Another menu is open - close it first.").c_str(), nullptr, true);
+#else
 				RE::DebugNotification(Loc::T("Another menu is open - close it first.").c_str());
+#endif
 				return;
 			}
 			g_open = true;
