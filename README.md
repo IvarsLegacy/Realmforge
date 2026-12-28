@@ -1,6 +1,8 @@
 ﻿Realmforge 0.1.0
 ================
 Copyright (C) 2026 LencevioX
+Nexus Mods: https://www.nexusmods.com/skyrimspecialedition/mods/206017
+Source: https://github.com/IvarsLegacy/Realmforge
 
 Found your own realm in Skyrim, take cities by siege or by negotiation, rule them as jarl with your own court,
 and wage war on the Empire and the Stormcloaks.
