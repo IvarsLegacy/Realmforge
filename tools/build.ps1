@@ -73,6 +73,10 @@ try {
                "$cos\textures\conquest of skyrim\tents", "$cos\textures\conquest of skyrim\banners")
     robocopy $cos $pkg /E /XD $third /NFL /NDL /NJH /NJS /NP | Out-Null
     if ($LASTEXITCODE -ge 8) { throw 'COPY CoS FAILED' }
+    # 0.1.1: placeholders in the five leveled lists that troops and settlers use as traits templates and that the
+    #        scripts only fill in game (patchers such as Reqtificator stopped on them), see tools\fix_plugin.py
+    py -3.11 "$proj\tools\fix_plugin.py" "$pkg\conquerskyrim.esp"
+    if ($LASTEXITCODE -ne 0) { throw 'FIX PLUGIN FAILED' }
     # Current is an UPDATE over 0.3.9: 11 scripts exist only in 0.3.9 (UILib_1, used by 5 CoS scripts; catapult and
     # CWCampaignObj fragments). The old install had them from the 0.3.9 mod, so they come along (26.12.).
     $old = "$proj\upstream\Conquest of Skyrim 0.3.9"

@@ -70,6 +70,9 @@ Changelog
 - Fixed purple textures that came from the original: saws and pickaxes of every material, the material crates, a
   dresser and an apple now use Skyrim's own textures, and map markers no longer point to the author's hard drive.
   The build now checks that every texture of every model exists.
+- Works with patchers such as Reqtificator (Requiem): troops and settlers take their looks from leveled lists that
+  the scripts only fill in game. The plugin left them empty, and patchers stopped on them. Each now has a placeholder
+  that the game never picks once the scripts have filled the list.
 - Descriptions corrected: Realmforge is built on the Current development build, not on the last release 0.3.9.
 0.1.0
 - First release.
