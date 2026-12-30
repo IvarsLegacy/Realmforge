@@ -4,7 +4,7 @@
 $ErrorActionPreference = 'Stop'
 $proj = (Resolve-Path "$PSScriptRoot\..").Path
 $version = '0.0.1'         # local test archive (Vortex staging keeps this name)
-$releaseVersion = '0.1.0'  # public archive
+$releaseVersion = '0.1.1'  # public archive
 $game = 'C:\Steam\steamapps\common\Skyrim Special Edition'
 $env:PATH = "C:\SkyrimMods\tools\xmake;$env:PATH"
 if (-not $env:CURL_CA_BUNDLE -and (Test-Path 'G:\HeartboundVoice\ca-bundle.pem')) { $env:CURL_CA_BUNDLE = 'G:\HeartboundVoice\ca-bundle.pem' }
@@ -97,8 +97,14 @@ try {
         if (Test-Path $dst) { Remove-Item -Recurse -Force $dst }
         New-Item -ItemType Directory -Force $dst | Out-Null
         Copy-Item "$proj\art-src\facegen-neu\$($fg[1])\Realmforge - Conquest.esp\*" $dst
-        if ((Get-ChildItem $dst -File).Count -ne 89) { throw "FaceGen $($fg[1]): not 89 files" }
+        # 0.1.1: the 82 CS_Race* face presets and 2 draugr, exported with "facegen_ck_gui.py start --presets"
+        #        (settlers, farmers, hunters, bards ... take their faces from the presets; without FaceGen they were black)
+        Copy-Item "$proj\art-src\facegen-vorlagen\$($fg[1])\Realmforge - Conquest.esp\*" $dst
+        if ((Get-ChildItem $dst -File).Count -ne 173) { throw "FaceGen $($fg[1]): not 173 files" }
     }
+    # every own NPC that shows a face (also through templates and leveled lists) must have FaceGen
+    py -3.11 "$proj\tools\check_facegen.py" "$pkg\conquerskyrim.esp" "$pkg\meshes\actors\character\FaceGenData\FaceGeom\conquerskyrim.esp" "$pkg\textures\actors\character\FaceGenData\FaceTint\conquerskyrim.esp"
+    if ($LASTEXITCODE -ne 0) { throw 'FACEGEN CHECK FAILED' }
     Copy-Item "$proj\build-papyrus-cos\*.pex" "$pkg\scripts\" -Force
     Copy-Item "$proj\papyrus-cos\*.psc" "$pkg\scripts\Source\" -Force
     Copy-Item "$proj\papyrus-cos\README-CoS-Port.txt" "$pkg\Conquest of Skyrim - Rights and Changes.txt"

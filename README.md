@@ -1,4 +1,4 @@
-﻿Realmforge 0.1.0
+﻿Realmforge 0.1.1
 ================
 Copyright (C) 2026 LencevioX
 Nexus Mods: https://www.nexusmods.com/skyrimspecialedition/mods/206017
@@ -8,9 +8,10 @@ Found your own realm in Skyrim, take cities by siege or by negotiation, rule the
 and wage war on the Empire and the Stormcloaks.
 
 Realmforge is a remake of Conquest of Skyrim by Galvatron304, who released its source code and all material for
-others to make their own version (Patreon, "Thank you (The Final Post)", 1 September 2025). The whole conquest game
-is in it, repaired and reworked: no hourly script timers any more, dozens of broken menus and features fixed, and a
-new realm window.
+others to make their own version (Patreon, "Thank you (The Final Post)", 1 September 2025). Realmforge is built on
+"Current", his last development build with all the newer systems, not on the last public release 0.3.9, which plays
+fine. Realmforge completes what was unfinished in Current and reworks it: no hourly script timers any more, the
+unfinished systems wired up, and a new realm window.
 
 Requirements
 - Skyrim Special Edition 1.5.97 or Anniversary Edition 1.6.x with Dawnguard, Hearthfire and Dragonborn (one DLL for
@@ -43,22 +44,32 @@ How to play
 - Settings menu: hotkey of the realm window, Legende link on/off, effect of standing on happiness, battle size,
   reinforcement speed, enemy recovery and respawn time.
 
-What was changed against Conquest of Skyrim (selection)
+What was completed or fixed compared to the Current development build (selection; not about 0.3.9)
 - No polling: the hourly timers are gone. Realmforge.dll calls the scripts once per game day and on each war tick;
   sleeping, waiting and fast travel catch up missed time.
 - The economy starts at all (in Current nothing ever started it); the faction stores (treasury, food, materials,
   equipment) are created; all nine cities set up their economy, not only those claimed by banner.
 - Founding: races could not be added to a new faction; the name window opened only by chance; the start question
   was lost while the book was open (Nexus bug number 1).
-- Conquered cities never changed owner after a won battle, a lost defence or peace terms; a coup did not hand over
-  the city; the coronation bonus never arrived. Taking over a city without a steward, housecarl or court mage no
+- In Current conquered cities did not change owner after a won battle, a lost defence or peace terms; a coup did not
+  hand over the city; the coronation bonus did not arrive. Taking over a city without a steward, housecarl or court mage no
   longer breaks the handover.
 - Ransom of prisoners, buying siege equipment, building upgrades (free by a debug leftover), withdrawing gold, and
   many "Back", "Done" and "Cancel" buttons that closed or reopened the wrong menu.
 - Invasion planning with armies 6 to 10, catapults in small cities, old battle plans; laws applied to the whole
   faction; Daedra laws switching Aedra statues; equipment given to the wrong troop type; four equipment recipes that
   produced nothing; regiments that stopped following stood still.
+- Most of these points were found while reading and porting the scripts of Current. If one of them is wrong for
+  Current too, please report it on the Nexus page.
 - Details: "Conquest of Skyrim - Rights and Changes.txt". The full source of every changed script is included.
+
+Changelog
+0.1.1
+- Fixed black faces of settlers, farmers, hunters, lumberjacks, miners and bards: the 82 race presets they take their
+  faces from (and two draugr) had no face data. The build now checks that every character that shows a face has it.
+- Descriptions corrected: Realmforge is built on the Current development build, not on the last release 0.3.9.
+0.1.0
+- First release.
 
 For other mods
 - Papyrus script "Realmforge": GetVersion, OpenMenu, IsFounded, GetRealmName, GetResource, GetStanding, T.

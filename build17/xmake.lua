@@ -5,7 +5,7 @@ set_xmakever('3.0.1')
 includes(os.getenv('COMMONLIB_PATH'))
 
 set_project('Realmforge')
-set_version('0.1.0')
+set_version('0.1.1')
 set_license('GPL-3.0')
 set_languages('c++23')
 set_toolset('msvc', 'ninja')
