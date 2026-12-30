@@ -4,7 +4,7 @@
 $ErrorActionPreference = 'Stop'
 $proj = (Resolve-Path "$PSScriptRoot\..").Path
 $version = '0.0.1'         # local test archive (Vortex staging keeps this name)
-$releaseVersion = '0.1.1'  # public archive
+$releaseVersion = '0.1.2'  # public archive
 $game = 'C:\Steam\steamapps\common\Skyrim Special Edition'
 $env:PATH = "C:\SkyrimMods\tools\xmake;$env:PATH"
 if (-not $env:CURL_CA_BUNDLE -and (Test-Path 'G:\HeartboundVoice\ca-bundle.pem')) { $env:CURL_CA_BUNDLE = 'G:\HeartboundVoice\ca-bundle.pem' }
@@ -63,6 +63,11 @@ try {
     if ($LASTEXITCODE -ge 8) { throw 'COPY Polyglot FAILED' }
     robocopy "$proj\data\Interface" "$pkg\Interface" /E /NFL /NDL /NJH /NJS /NP | Out-Null  # MCM labels ($ keys)
     if ($LASTEXITCODE -ge 8) { throw 'COPY Interface FAILED' }
+    # in-game guide for Mod Atlas (optional mod; the file does nothing without it). Checked: valid JSON, unique ids, one overview.
+    py -3.11 "$proj\tools\check_modatlas.py" "$proj\data\ModAtlas\lenceviox-realmforge.json"
+    if ($LASTEXITCODE -ne 0) { throw 'MOD ATLAS PACK INVALID' }
+    New-Item -ItemType Directory -Force "$pkg\SKSE\Plugins\SkyrimTutorials\Packs" | Out-Null
+    Copy-Item "$proj\data\ModAtlas\lenceviox-realmforge.json" "$pkg\SKSE\Plugins\SkyrimTutorials\Packs\"
     Copy-Item "$proj\LICENSE" "$pkg\Realmforge - LICENSE.txt"
     Copy-Item "$proj\README.md" "$pkg\Realmforge - README.txt"
     # 4b. the whole ported Conquest of Skyrim goes INTO the Realmforge package (the old CoS mod gets removed, 25.12.:

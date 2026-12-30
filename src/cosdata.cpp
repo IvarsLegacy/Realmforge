@@ -262,4 +262,89 @@ namespace RF::CoSData
 		}
 		return out;
 	}
+
+	// ---- dragon garrison --------------------------------------------------------------------------------------------
+	namespace
+	{
+		std::vector<RE::TESObjectREFR*> AllCities()
+		{
+			std::vector<RE::TESObjectREFR*> out;
+			if (!Present()) return out;
+			auto upd = Bound(Form(kEconomyQuest), "CS_EconomyUpdaterNewScript");
+			auto v = Prop(upd, "CityManagements");
+			if (!v || !v->IsArray() || !v->GetArray()) return out;
+			auto arr = v->GetArray();
+			for (std::size_t i = 0; i < arr->size(); ++i) {
+				const auto& e = (*arr)[i];
+				if (e.IsObject() && e.GetObject())
+					if (auto r = Ref(e.GetObject())) out.push_back(r);
+			}
+			return out;
+		}
+
+		RE::BGSLocation* VanillaCity(RE::TESObjectREFR* city)
+		{
+			auto v = Prop(Bound(city, "CS_CityManagementOwnership"), "VanillaCity");
+			if (!v || !v->IsObject() || !v->GetObject()) return nullptr;
+			return static_cast<RE::BGSLocation*>(v->GetObject()->Resolve(static_cast<RE::VMTypeID>(RE::FormType::Location)));
+		}
+
+		RE::TESObjectREFR* RefProp(RE::TESObjectREFR* city, const char* name)
+		{
+			return Ref(Object(Bound(city, "CS_CityManagementOwnership"), name));
+		}
+	}
+
+	bool IsPlayerCity(RE::TESObjectREFR* city) { return city && RulerOf(city).kind == 1; }
+
+	RE::TESObjectREFR* CityGuardMarker(RE::TESObjectREFR* city)
+	{
+		if (!city) return nullptr;
+		if (auto m = RefProp(city, "DefensiveExteriorMarker")) return m;
+		return RefProp(city, "HQExteriorMarker");
+	}
+
+	std::string CityName(RE::TESObjectREFR* city)
+	{
+		std::string n = Str(Bound(city, "CS_CityManagementOwnership"), "CityNameString");
+		if (n.empty())
+			if (auto loc = VanillaCity(city)) n = loc->GetFullName();
+		return n;
+	}
+
+	RE::TESObjectREFR* FirstPlayerCity()
+	{
+		for (auto c : AllCities())
+			if (IsPlayerCity(c)) return c;
+		return nullptr;
+	}
+
+	RE::TESObjectREFR* PlayerCityHere()
+	{
+		auto player = RE::PlayerCharacter::GetSingleton();
+		if (!player) return nullptr;
+		auto here = player->GetCurrentLocation();
+		for (auto c : AllCities()) {
+			if (!IsPlayerCity(c)) continue;
+			// inside the city (its location or a child of it, e.g. a house) ...
+			if (auto loc = VanillaCity(c))
+				for (auto l = here; l; l = l->parentLoc)
+					if (l == loc) return c;
+			// ... or outside close to its walls (same worldspace, 80 m around the defence marker)
+			auto m = CityGuardMarker(c);
+			if (m && !player->GetParentCell()->IsInteriorCell() && m->GetWorldspace() == player->GetWorldspace() &&
+				m->GetPosition().GetDistance(player->GetPosition()) < 6000.0f)
+				return c;
+		}
+		return nullptr;
+	}
+
+	RE::TESFaction* PlayerArmyFaction()
+	{
+		auto mil = Bound(Form(kPlayerFaction), "CS_FactionManagementMilitary");
+		auto v = Prop(mil, "ArmyFaction");
+		if (!v || !v->IsObject() || !v->GetObject()) return nullptr;
+		return static_cast<RE::TESFaction*>(v->GetObject()->Resolve(static_cast<RE::VMTypeID>(RE::FormType::Faction)));
+	}
 }
+

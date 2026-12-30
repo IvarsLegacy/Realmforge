@@ -1,4 +1,4 @@
-﻿Realmforge 0.1.1
+﻿Realmforge 0.1.2
 ================
 Copyright (C) 2026 LencevioX
 Nexus Mods: https://www.nexusmods.com/skyrimspecialedition/mods/206017
@@ -25,6 +25,7 @@ Optional, detected at runtime (no hard masters)
 - Legende 1.3.0 or newer (https://www.nexusmods.com/skyrimspecialedition/mods/204665): your deeds as a ruler count for your reputation in each hold, and Legende knows who rules
   where. Your standing in a hold in turn makes your cities there happier or angrier.
 - Heartbound 1.2.7 or newer (https://www.nexusmods.com/skyrimspecialedition/mods/204498): hears your deeds as a ruler (mod event "Realmforge_Deed")
+- Mod Atlas: shows the in-game guide to Realmforge (SKSE\Plugins\SkyrimTutorials\Packs\lenceviox-realmforge.json)
 
 Installation
 - Remove Conquest of Skyrim first (both 0.3.9 and Current). Realmforge contains all of it.
@@ -43,6 +44,9 @@ How to play
   dialogues as in Conquest of Skyrim.
 - Settings menu: hotkey of the realm window, Legende link on/off, effect of standing on happiness, battle size,
   reinforcement speed, enemy recovery and respawn time.
+- Dragons: tame a dragon with Bend Will (Dragonborn), then use the lesser power "Command Dragons" to take it into
+  your realm. Stand in one of your cities and station it there: it circles over the city and fights your enemies.
+  Up to nine dragons; release them through the same power. Ride one with Bend Will as usual.
 
 What was completed or fixed compared to the Current development build (selection; not about 0.3.9)
 - No polling: the hourly timers are gone. Realmforge.dll calls the scripts once per game day and on each war tick;
@@ -64,6 +68,10 @@ What was completed or fixed compared to the Current development build (selection
 - Details: "Conquest of Skyrim - Rights and Changes.txt". The full source of every changed script is included.
 
 Changelog
+0.1.2
+- Dragon garrison, the feature Conquest of Skyrim never finished: dragons tamed with Bend Will join your realm through
+  the new power "Command Dragons" and guard your cities. Galvatron left only an unreachable draft of it in Current.
+- In-game guide for Mod Atlas (optional): how to found your realm, run it and wage war, in 14 articles.
 0.1.1
 - Fixed black faces of settlers, farmers, hunters, lumberjacks, miners and bards: the 82 race presets they take their
   faces from (and two draugr) had no face data. The build now checks that every character that shows a face has it.

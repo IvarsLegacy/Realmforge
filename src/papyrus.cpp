@@ -12,15 +12,16 @@ namespace RF::Papyrus
 	using VM = RE::BSScript::IVirtualMachine;
 	using Tag = RE::StaticFunctionTag;
 
-	std::int32_t GetVersion(Tag*) { return 2; }  // API version, raised when functions are added
+	std::int32_t GetVersion(Tag*) { return 3; }  // API version, raised when functions are added
 
 	bool OpenMenu(Tag*) { return UI::Open(); }
 
+	// the player's faction exists (Conquest's CS_FactionStarted); the old own founding of the window is not used any more
 	bool IsFounded(Tag*)
 	{
-		auto& r = Realm::Get();
-		std::scoped_lock l(r.lock);
-		return r.founded;
+		auto dh = RE::TESDataHandler::GetSingleton();
+		auto g = dh ? dh->LookupForm<RE::TESGlobal>(0x28B902, RF::CoSPlugin()) : nullptr;
+		return g && g->value >= 1.0f;
 	}
 
 	RE::BSFixedString GetRealmName(Tag*)
@@ -91,6 +92,14 @@ namespace RF::Papyrus
 		return Legende::GetStanding(hold);
 	}
 
+	// dragon garrison (RF_DragonsScript)
+	RE::TESObjectREFR* PlayerCityHere(Tag*) { return CoSData::PlayerCityHere(); }
+	RE::TESObjectREFR* FirstPlayerCity(Tag*) { return CoSData::FirstPlayerCity(); }
+	bool               IsPlayerCity(Tag*, RE::TESObjectREFR* city) { return CoSData::IsPlayerCity(city); }
+	RE::TESObjectREFR* CityGuardMarker(Tag*, RE::TESObjectREFR* city) { return CoSData::CityGuardMarker(city); }
+	RE::BSFixedString  CityName(Tag*, RE::TESObjectREFR* city) { return CoSData::CityName(city); }
+	RE::TESFaction*    PlayerArmyFaction(Tag*) { return CoSData::PlayerArmyFaction(); }
+
 	bool Register(VM* vm)
 	{
 		constexpr auto cls = "Realmforge"sv;
@@ -107,6 +116,12 @@ namespace RF::Papyrus
 		vm->RegisterFunction("ReportAct"sv, cls, ReportAct);
 		vm->RegisterFunction("ReportRuler"sv, cls, ReportRuler);
 		vm->RegisterFunction("GetStanding"sv, cls, GetStanding);
+		vm->RegisterFunction("PlayerCityHere"sv, cls, PlayerCityHere);
+		vm->RegisterFunction("FirstPlayerCity"sv, cls, FirstPlayerCity);
+		vm->RegisterFunction("IsPlayerCity"sv, cls, IsPlayerCity);
+		vm->RegisterFunction("CityGuardMarker"sv, cls, CityGuardMarker);
+		vm->RegisterFunction("CityName"sv, cls, CityName);
+		vm->RegisterFunction("PlayerArmyFaction"sv, cls, PlayerArmyFaction);
 		return true;
 	}
 }

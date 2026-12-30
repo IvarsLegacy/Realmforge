@@ -27,7 +27,7 @@ namespace RF::UI
 		void Render()
 		{
 			if (!g_prisma || !g_view || !g_ready) return;
-			const std::string json = std::format(R"({{"faction":{},"cities":{},"tr":{},"version":"0.1.1"}})", CoSData::FactionJson(), CoSData::CitiesJson(), Loc::TableJson());
+			const std::string json = std::format(R"({{"faction":{},"cities":{},"tr":{},"version":"0.1.2"}})", CoSData::FactionJson(), CoSData::CitiesJson(), Loc::TableJson());
 			g_prisma->Invoke(g_view, std::format("render({});", json).c_str());
 		}
 

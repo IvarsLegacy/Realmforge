@@ -94,3 +94,15 @@ Game hours an enemy army needs to recover after a battle.	Spielstunden, die ein 
 Enemy respawn time	Nachrückzeit der Feinde
 Game hours until defeated enemy troops are replaced.	Spielstunden, bis besiegte feindliche Truppen ersetzt werden.
 At your side: {0}	An deiner Seite: {0}
+# dragon garrison (0.1.2)
+Found your realm first: dragons serve a realm, not a wanderer.	Gründe zuerst dein Reich: Drachen dienen einem Reich, keinem Wanderer.
+Nine dragons already serve your realm.	Deinem Reich dienen schon neun Drachen.
+No dragon serves your realm yet. Tame one with Bend Will, then use Command Dragons.	Noch dient deinem Reich kein Drache. Zähme einen mit „Willen beugen“ und nutze dann „Command Dragons“.
+Land and dismount first, then take the dragon into your service.	Lande und steig zuerst ab, dann nimm den Drachen in deinen Dienst.
+{0} joins your realm. It waits here until you station it in one of your cities.	{0} schließt sich deinem Reich an. Er wartet hier, bis du ihn in einer deiner Städte stationierst.
+{0} now guards {1}.	{0} bewacht jetzt {1}.
+Stand in one of your cities to station a dragon there.	Stell dich in eine deiner Städte, um dort einen Drachen zu stationieren.
+{0} has left your service.	{0} hat deinen Dienst verlassen.
+{0}, dragon of your realm, has fallen.	{0}, Drache deines Reichs, ist gefallen.
+{0} was lost. Its dragon flies on to guard another of your cities.	{0} ist verloren. Ihr Drache fliegt weiter und bewacht eine andere deiner Städte.
+{0} was lost. Its dragon stays and fights on.	{0} ist verloren. Ihr Drache bleibt und kämpft weiter.

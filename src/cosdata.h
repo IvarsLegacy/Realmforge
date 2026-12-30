@@ -23,4 +23,12 @@ namespace RF::CoSData
 	};
 	Ruler RulerOf(RE::TESObjectREFR* city);
 	std::vector<Ruler> PlayerRuled();  // all cities the player's faction holds
+
+	// Dragon garrison (RF_DragonsScript). city = a city management ref with CS_CityManagementOwnership.
+	RE::TESObjectREFR* PlayerCityHere();                   // the player's own city the player stands in (or near), nullptr when none
+	RE::TESObjectREFR* FirstPlayerCity();                  // any city the player's faction holds, nullptr when none
+	bool               IsPlayerCity(RE::TESObjectREFR* city);
+	RE::TESObjectREFR* CityGuardMarker(RE::TESObjectREFR* city);  // exterior marker of the city defence, nullptr when unknown
+	std::string        CityName(RE::TESObjectREFR* city);
+	RE::TESFaction*    PlayerArmyFaction();                // ArmyFaction of the player's faction (CS_FactionManagementMilitary)
 }

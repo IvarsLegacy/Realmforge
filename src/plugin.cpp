@@ -41,20 +41,36 @@ namespace
 		else logger::warn("MCM: OnGameReload not dispatched (SkyUI or MCM Replacer missing?)");
 	}
 
-	// the lesser power "Realm" (Realmforge.esp 0x800) opens the realm window; every player gets it
-	void GivePower()
+	// lesser powers every player gets: "Realm" (Realmforge.esp 0x800, opens the realm window) and "Command Dragons"
+	// (0x805, dragon garrison, RF_DragonsScript)
+	void GivePower(RE::FormID local, const char* name)
 	{
 		auto dh = RE::TESDataHandler::GetSingleton();
-		auto spell = dh ? dh->LookupForm<RE::SpellItem>(0x800, RF::kPlugin) : nullptr;
+		auto spell = dh ? dh->LookupForm<RE::SpellItem>(local, RF::kPlugin) : nullptr;
 		auto player = RE::PlayerCharacter::GetSingleton();
 		if (!spell) {
-			logger::warn("power 0x800 not found in {} - is the plugin active?", RF::kPlugin);
+			logger::warn("power {:X} not found in {} - is the plugin active?", local, RF::kPlugin);
 			return;
 		}
 		if (player && !player->HasSpell(spell)) {
 			player->AddSpell(spell);
-			logger::info("power 'Realm' added");
+			logger::info("power '{}' added", name);
 		}
+	}
+
+	// the dragon quest (0x804) has no player alias: mod event registrations end with every load, the DLL re-arms them
+	void ArmDragons()
+	{
+		auto dh = RE::TESDataHandler::GetSingleton();
+		auto quest = dh ? dh->LookupForm<RE::TESQuest>(0x804, RF::kPlugin) : nullptr;
+		auto vm = RE::BSScript::Internal::VirtualMachine::GetSingleton();
+		if (!quest || !vm) return;
+		auto policy = vm->GetObjectHandlePolicy();
+		const auto h = policy ? policy->GetHandleForObject(RE::TESQuest::FORMTYPE, quest) : 0;
+		if (!h) return;
+		RE::BSTSmartPointer<RE::BSScript::IStackCallbackFunctor> cb;
+		auto args = RE::MakeFunctionArguments();
+		if (!vm->DispatchMethodCall(h, "RF_DragonsScript", "Arm", args, cb)) logger::warn("dragons: Arm not dispatched");
 	}
 
 	void OnMessage(SKSE::MessagingInterface::Message* m)
@@ -69,7 +85,9 @@ namespace
 			break;
 		case SKSE::MessagingInterface::kPostLoadGame:
 		case SKSE::MessagingInterface::kNewGame:
-			GivePower();
+			GivePower(0x800, "Realm");
+			GivePower(0x805, "Command Dragons");
+			ArmDragons();
 			{
 				auto& r = RF::Realm::Get();
 				std::scoped_lock l(r.lock);
@@ -94,7 +112,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* skse)
 	SKSE::Init(skse);
 	SetupLog();
 	const auto ver = REL::Module::get().version();
-	logger::info("Realmforge 0.1.1 loaded, game {}.{}.{}", ver[0], ver[1], ver[2]);
+	logger::info("Realmforge 0.1.2 loaded, game {}.{}.{}", ver[0], ver[1], ver[2]);
 	SKSE::GetMessagingInterface()->RegisterListener(OnMessage);
 	SKSE::GetPapyrusInterface()->Register(RF::Papyrus::Register);
 	auto s = SKSE::GetSerializationInterface();

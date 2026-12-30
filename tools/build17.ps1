@@ -6,7 +6,7 @@ param([string]$CommonLib = $(if ($env:COMMONLIB_PATH) { $env:COMMONLIB_PATH } el
       [string]$XmakeDir = 'C:\SkyrimMods\tools\xmake')
 $ErrorActionPreference = 'Stop'
 $proj = (Resolve-Path "$PSScriptRoot\..").Path
-$version = '0.1.1'
+$version = '0.1.2'
 if (-not (Test-Path "$CommonLib\xmake.lua")) { throw "CommonLibSSE-NG (alandtse, 22.x) missing: $CommonLib" }
 if (Test-Path $XmakeDir) { $env:PATH = "$XmakeDir;$env:PATH" }
 if (-not $env:CURL_CA_BUNDLE -and (Test-Path 'G:\HeartboundVoice\ca-bundle.pem')) { $env:CURL_CA_BUNDLE = 'G:\HeartboundVoice\ca-bundle.pem' }

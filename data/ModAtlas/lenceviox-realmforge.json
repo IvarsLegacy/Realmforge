@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "id": "lenceviox-realmforge",
+  "title": "Realmforge",
+  "version": "0.1.2",
+  "documented_mod_version": "0.1.2",
+  "requires_plugin": "Realmforge.esp",
+  "articles": [
+    {
+      "id": "overview",
+      "is_overview": true,
+      "category": "Gameplay",
+      "subject": "Realmforge",
+      "title": "Realmforge: build your own realm",
+      "text": "Realmforge lets you do what the jarls only talk about: found your own faction, take cities by siege or by quiet scheming, rule them with your own court, and stand up to the Empire and the Stormcloaks at the same time. It is a remake of Conquest of Skyrim by Galvatron304, finished and reworked.\n\nThe short version of how it works:\n- Read the book \"How to Start a Faction\" from the Conquest of Skyrim book chest near Riverwood. It walks you through founding your faction.\n- Once your faction exists, its economy starts: gold, food, materials and equipment.\n- Your settlers work in farms, mines, mills and smithies, pay taxes, and can be called up as troops.\n- Raise regiments, equip them, give them commanders, and send them against cities and forts from the war map.\n- Every city you hold gets a jarl, a steward, a housecarl and a court mage, and you set its taxes, laws and buildings.\n- Dragons you tame with Bend Will can join your realm and guard your cities.\n\nYou manage almost everything through menus. The lesser power \"Realm\" opens the Realmforge window for a quick overview of your realm and every city. The powers \"Manage Faction\" and \"Manage Faction Military\" open the detailed Conquest menus.\n\nTake it slowly at first. A small, well fed and well equipped realm beats a big one that runs out of food and gold. The articles below explain each part in turn.",
+      "tags": [
+        "conquest",
+        "faction",
+        "realm",
+        "start"
+      ]
+    },
+    {
+      "id": "founding",
+      "category": "Gameplay",
+      "subject": "Realmforge",
+      "title": "Founding your faction",
+      "group": "Getting started",
+      "text": "Everything starts with a book. Look for the Conquest of Skyrim book chest near Riverwood and read \"How to Start a Faction\".\n\nThe book asks you, step by step:\n- the name of your faction and the name of your troops,\n- your banner and its colour,\n- which races (and genders) may live in your realm and join your army.\n\nWhen you finish the race selection, the economy of your realm starts. You can change the allowed races later in the faction menu, under Population.\n\nAlong the way you can also pick your faction's causes, for example where you stand in the civil war, on the Thalmor, magic, beast-race rights or the Talos ban. They decide how the people of Skyrim see you, and you can change them later.\n\nTip: start a new game, or use a save that never had Conquest of Skyrim in it. Saves from the original mod do not carry over.",
+      "tags": [
+        "book",
+        "riverwood",
+        "banner",
+        "races"
+      ]
+    },
+    {
+      "id": "controls",
+      "category": "Gameplay",
+      "subject": "Realmforge",
+      "title": "Powers, menus and the realm window",
+      "group": "Getting started",
+      "text": "Once your faction is founded, you get a handful of lesser powers (Magic menu, Powers):\n- Realm: opens the Realmforge window. You can also set a hotkey for it in the settings menu.\n- Manage Faction: the faction report with diplomacy, intelligence, military, economy, government, population and holdings.\n- Manage Faction Military: straight to your armies, regiments and equipment.\n- Place Banner: claims the land where you stand for your faction.\n- Command Dragons: takes a dragon you tamed with Bend Will into your realm and stations your dragons in your cities.\n- Cut Trees: gathers wood.\nYou also get the book \"CoS Settings Menu\": read it to set battle size, battle speed and enemy respawn time.\n\nThe realm window has two tabs:\n- Realm: your treasury, your stores (food, materials, equipment) and your territory.\n- Cities: for each city, its court, its people, taxes, production, buildings and military.\nIt works with keyboard, mouse wheel and controller. The window shows the state of your realm; to change something you use the Conquest menus.\n\nBuildings you own have a ledger next to them (for example the Mine Ledger or the Smelter Ledger). Activate it to manage that building. A blacksmith's forge asks whether you want to manage it or use it.\n\nThe Realmforge settings page (SkyUI or MCM Replacer) holds the window hotkey, the link to Legende, how strongly your standing affects happiness, battle size, reinforcement speed, enemy recovery and respawn time.",
+      "tags": [
+        "power",
+        "hotkey",
+        "window",
+        "mcm",
+        "settings"
+      ]
+    },
+    {
+      "id": "economy",
+      "category": "Gameplay",
+      "subject": "Realmforge",
+      "title": "Gold, stores and taxes",
+      "group": "Running your realm",
+      "text": "Your realm runs on four stores: the treasury (gold), food, materials and equipment. The realm window shows them at a glance.\n\nGold comes in from taxes, trade and other transactions, and goes out as wages for your workers and your troops. In the faction menu you can deposit gold into the treasury or withdraw it.\n\nTaxes are set per city or settlement:\n- housing tax: 0 to 50 gold per citizen,\n- income tax: 0 to 50 percent.\nHigher taxes fill the treasury but make people unhappy. Watch the happiness value of each city. Unhappy cities are where protests start.\n\nFood matters just as much. A city with a food shortfall gets unhappy fast, so build farms, hunting lodges and fisheries before you grow.\n\nYou can trade surplus resources with the Empire or the Stormcloaks, by amount or as a share of your production, and set a minimum amount to keep in your stores.",
+      "tags": [
+        "gold",
+        "taxes",
+        "food",
+        "happiness",
+        "trade"
+      ]
+    },
+    {
+      "id": "buildings",
+      "category": "Gameplay",
+      "subject": "Realmforge",
+      "title": "Buildings, workers and production",
+      "group": "Running your realm",
+      "text": "Production works in a chain:\n- Base buildings gather raw goods: farms, hunting lodges, fisheries, logging camps, lumber mills and mines.\n- Refining buildings turn them into something useful: lumber mill, tannery, smelter and cookery.\n- Crafting buildings make finished goods: the blacksmith (building materials, troop equipment and jewelry), the tavern and the meadery.\n\nEach building is managed through its ledger:\n- Build at least one worker station first. A building without a station does nothing.\n- Hire workers and set their daily wage (0 to 200 gold).\n- Give crafting buildings their tasks, and upgrade buildings with resources.\n\nWorkers can be equipped from your equipment stores, in tiers I to VIII. Smaller holdings can be turned into a farm, a hunting lodge or a lumber mill.\n\nTo grow, you need homes: build houses or tents for new settlers in the city's population menu.",
+      "tags": [
+        "ledger",
+        "workers",
+        "farm",
+        "mine",
+        "smelter",
+        "blacksmith"
+      ]
+    },
+    {
+      "id": "court",
+      "category": "Gameplay",
+      "subject": "Realmforge",
+      "title": "Your court and your cities",
+      "group": "Running your realm",
+      "text": "Every city you hold has a government: a jarl, a steward, a housecarl and a court mage. A new jarl picks a steward and a housecarl; you see who in the city menus and in the realm window.\n\nWhat you decide for each city:\n- taxes and happiness,\n- buildings and production,\n- guards: how many, their equipment and where they patrol (guard posts raise the limit),\n- its military regiment.\n\nYour court mage can research new kinds of troops: mages of four schools, or Dwemer machines such as spiders, spheres and ballistae. Research needs material that you or one of your armies must fetch from dungeons.\n\nYou can also plan city events such as festivals, with food, entertainment, a speech and decorations, to win over nobles and commoners. Nobles who like you may start funding your faction with gold every day.\n\nIf you ever lose all your cities, click one of your placed banners to choose a new capital.",
+      "tags": [
+        "jarl",
+        "steward",
+        "housecarl",
+        "court mage",
+        "research",
+        "festival"
+      ]
+    },
+    {
+      "id": "laws",
+      "category": "Gameplay",
+      "subject": "Realmforge",
+      "title": "Laws, religion and prisoners",
+      "group": "Running your realm",
+      "text": "As leader you issue laws for your whole faction:\n- Conscription: how many of your people (0 to 100 percent) can be called to arms.\n- Punishments for theft, assault and murder: legal, a fine, seven days in prison, life, execution, or decided by you in court.\n- Religion: each of the Aedra and Daedra can be illegal, allowed or required.\n\nPrisoners of war end up in your cities and forts. In the prisoner menu you can deliver prisoners, take them, or ransom them back: about 5000 gold for a commander, 1000 for a soldier and 500 for a civilian.",
+      "tags": [
+        "laws",
+        "religion",
+        "prisoners",
+        "ransom"
+      ]
+    },
+    {
+      "id": "troops",
+      "category": "Gameplay",
+      "subject": "Realmforge",
+      "title": "Recruiting and equipping troops",
+      "group": "War",
+      "text": "Your soldiers come from your own settlers, so keep some of them free of work.\n\nBefore a city can recruit, it needs a Command Desk. The city's military menu offers to build one.\n\nAn army or regiment holds up to 20 troops. You can recruit by hand, turn on automatic recruitment, and use troop templates such as Balanced Force or Heavy Assault, or make your own.\n\nTroop types:\n- soldiers, warriors, archers and crossbowmen,\n- mages (once researched),\n- Dwemer machines (once researched, they cost gold and metal),\n- creatures, from skeevers and wolves up to trolls, mammoths and giants.\n\nEquipment comes from your equipment stores in tiers I to VIII. You can also give a regiment custom equipment, different for men and women, and separate gear for its commander. Fill your stores first: the blacksmith's crafting tasks make troop equipment. Upgrades for your troop types cost gold and metal.\n\nIf you need soldiers in a hurry, a settlement unit can be called to arms. Its settlers stop working and fight.",
+      "tags": [
+        "recruit",
+        "regiment",
+        "army",
+        "equipment",
+        "command desk"
+      ]
+    },
+    {
+      "id": "armies",
+      "category": "Gameplay",
+      "subject": "Realmforge",
+      "title": "Commanders and orders",
+      "group": "War",
+      "text": "Your military is organised in armies, divisions and regiments. You are the commander, and you can name a second-in-command.\n\nEvery regiment needs a commander. Without one it cannot take orders. With one, you can tell the regiment to follow you or cancel all its orders.\n\nOn the war map you place your armies:\n- in a city's garrison, to defend it,\n- on patrol around a hold's war camp, to hold the roads,\n- in a fort, under a fort commander.\nArmies on the way show the hours until they arrive.",
+      "tags": [
+        "commander",
+        "orders",
+        "garrison",
+        "patrol",
+        "war map"
+      ]
+    },
+    {
+      "id": "sieges",
+      "category": "Gameplay",
+      "subject": "Realmforge",
+      "title": "Taking cities",
+      "group": "War",
+      "text": "There are two ways to take a city: by force, or from the inside.\n\nBy force (from the war map):\n1. Pick the city and choose to plan an invasion.\n2. If enemy patrols hold the roads of that hold, you have to beat them first, one by one or by attacking their war camp. To attack a camp, set up your own camp in that hold.\n3. Add armies, buy siege equipment, pick a battle plan (which entrance to attack, or two at once), then launch the invasion.\n\nSiege equipment costs gold and wood: catapults (up to five), a battering ram and ladders for the big cities. Small cities only take catapults.\n\nFrom the inside (faction menu, Intelligence):\n1. Set up a spy network in the city and fund it every day.\n2. Run missions: strengthen the network, sway the people's opinion of you or of the jarl.\n3. When the time is right, launch a coup. Loyal citizens gather outside the palace and put you in power peacefully. How many show up depends on what the city thinks of you and of its jarl, and on how strong your network is.\n\nOnce a city is yours it gets your jarl and court. Expect the Empire and the Stormcloaks to try to win it back, so leave a garrison.",
+      "tags": [
+        "siege",
+        "invasion",
+        "catapult",
+        "coup",
+        "spy"
+      ]
+    },
+    {
+      "id": "forts",
+      "category": "Gameplay",
+      "subject": "Realmforge",
+      "title": "Forts",
+      "group": "War",
+      "text": "Forts guard the holds. You attack them from the war map like a city: add armies, take siege equipment (a battering ram and ladders, no catapults), choose a battle plan and launch.\n\nA fort you hold is run by a fort commander. On the war map you can assign a commander, remove one or choose a new one, see how many troops are stationed there, and manage the prisoners of war kept at the fort.",
+      "tags": [
+        "fort",
+        "fort commander"
+      ]
+    },
+    {
+      "id": "diplomacy",
+      "category": "Gameplay",
+      "subject": "Realmforge",
+      "title": "The Empire, the Stormcloaks and diplomacy",
+      "group": "War",
+      "text": "The two big powers watch you closely. The diplomacy menu shows where you stand with the Imperials and the Stormcloaks.\n\nIn the faction menu you also see your vassals (holds and minor factions that answer to you and pay tribute), your alliances, your trade agreements, and your overlord if you serve someone yourself.\n\nWar is not one-sided: the Empire and the Stormcloaks attack your cities, and you get a message when they do. If one side loses the war in Skyrim, it capitulates.\n\nYour choices count beyond Realmforge: with Legende installed, your deeds as a ruler shape your reputation in each hold, and your standing there makes your cities happier or angrier.",
+      "tags": [
+        "empire",
+        "stormcloaks",
+        "vassal",
+        "alliance"
+      ]
+    },
+    {
+      "id": "dragons",
+      "category": "Gameplay",
+      "subject": "Realmforge",
+      "title": "Dragons of your realm",
+      "group": "War",
+      "text": "A dragon you bring to heel with Bend Will (Dragonborn) does not have to fly off when the shout wears off. Take it into the service of your realm and it guards one of your cities.\n\nHow it works:\n1. Tame a dragon with Bend Will, as usual.\n2. While it obeys you, use the lesser power Command Dragons and choose \"Take it into service\". Land and dismount first if you are riding it.\n3. If you are standing in one of your cities, the dragon starts guarding it right away. Otherwise it waits where it joined.\n4. To station a dragon, go to one of your cities (inside, or just outside its walls), use Command Dragons, choose \"Station a dragon here\" and pick the dragon.\n\nA dragon on guard circles over its city and attacks the enemies of your realm there, such as an army that besieges the city. It leaves citizens and guards alone.\n\nUp to nine dragons can serve your realm. Use Command Dragons to step through them and see where each one is, or to release one: a released dragon flies off and does not come back.\n\nIf a city with a dragon falls, the dragon flies on to guard another of your cities the next day. If you have no city left, it stays and fights on. Dragons can die in battle; you get a message when one falls.\n\nWant to ride one of your dragons? Use Bend Will on it, as with any dragon. When the shout wears off, it returns to its post.",
+      "tags": [
+        "dragon",
+        "bend will",
+        "command dragons",
+        "garrison",
+        "dragonborn"
+      ]
+    },
+    {
+      "id": "tips",
+      "category": "Gameplay",
+      "subject": "Realmforge",
+      "title": "Tips for your first days",
+      "group": "Getting started",
+      "text": "- Read the founding book first, then open the Realm window to see what you have.\n- Food before growth: farms, hunting lodges and fisheries keep cities happy.\n- Every building needs a worker station before it does anything.\n- Build a Command Desk before you try to recruit, and keep some settlers out of work for the army.\n- Fill your equipment stores before raising the equipment tier of your troops.\n- Save gold and wood for siege equipment, and clear the enemy patrols in a hold before you invade.\n- Leave a garrison in every city you take.\n- Sleeping, waiting and fast travel are fine: your realm catches up on the days that passed.",
+      "tags": [
+        "tips",
+        "beginner"
+      ]
+    }
+  ]
+}

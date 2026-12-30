@@ -2,6 +2,8 @@
 0x800 SPEL lesser power "Realm"        0x801 MGEF script effect RF_RealmPowerEffect (opens the realm window)
 0x802 QUST RF_Scheduler (start game enabled, RF_SchedulerScript: one game-time wake-up for the DLL scheduler)
 0x803 QUST RF_MCM (start game enabled, RF_MCM extends SKI_ConfigBase: settings menu; the DLL calls OnGameReload after loads)
+0x804 QUST RF_Dragons (dragon garrison, RF_DragonsScript)  0x805 SPEL lesser power "Command Dragons"  0x806 MGEF its effect
+0x80A-0x80D MESG dragon menus  0x810-0x818 PACK orbit of dragon slot 0-8 around its post marker (alias 12-20)
 The fixed IDs are used by Realmforge.dll (0x800 power). Pattern: BondedSteeds\\esp\\bs_build.py.
 Usage: python rf_build.py [out.esp]"""
 import os, struct, sys, zlib
@@ -17,7 +19,7 @@ if not os.path.exists(SKYRIM):
 
 def vanilla(fids):
     d = open(SKYRIM, 'rb').read(); hs = struct.unpack_from('<I', d, 4)[0]; out = {}
-    want_groups = (b'MGEF', b'SPEL')
+    want_groups = (b'MGEF', b'SPEL', b'PACK')
     def walk(a, b):
         i = a
         while i < b:
@@ -49,7 +51,7 @@ p = Plugin(tmp)
 OWN = p.own << 24
 F = lambda low: OWN | low
 # same vanilla bases as Bonded Steeds' Call Horse: 0x109110 script-effect MGEF, 0xAA01D lesser power
-V = vanilla({0x109110, 0xAA01D})
+V = vanilla({0x109110, 0xAA01D, 0x46B90})
 
 # ---- effect: copy of the vanilla script effect, no magic school, base cost 0, own script
 mg = [[k, v] for k, v in V[0x109110] if k not in (b'EDID', b'VMAD', b'FULL', b'DNAM', b'CTDA', b'CIS1', b'CIS2', b'MDOB')]
@@ -90,7 +92,64 @@ p.add_record('QUST', 'RF_MCM', [
     [b'DNAM', struct.pack('<HBBII', 0x0001, 10, 0, 0, 0)],
     [b'ANAM', struct.pack('<I', 0)]], fid=F(0x803))
 
-p.next_id = 0x804
+# ---- dragon garrison (RF_DragonsScript) ------------------------------------------------------------------------------
+DQ = F(0x804)
+
+def power(spell_low, effect_low, edid, name, script, mdesc, sdesc):
+    mg2 = [[k, v] for k, v in mg]  # same effect data as the Realm power (no school, cost 0)
+    e = p.add_record('MGEF', edid + 'Effect', [[b'VMAD', vmad([(script, [])])], [b'FULL', zs(name)]] + mg2
+                     + [[b'DNAM', zs(mdesc)]], fid=F(effect_low))[3]
+    s2 = []
+    for k, v in sp:
+        if k == b'EFID': v = struct.pack('<I', e)
+        s2.append([k, v])
+    p.add_record('SPEL', edid, [[b'FULL', zs(name)]] + s2 + [[b'DESC', zs(sdesc)]], fid=F(spell_low))
+
+power(0x805, 0x806, 'RF_DragonPower', 'Command Dragons', 'RF_DragonPowerEffect',
+      'Take a dragon you tamed with Bend Will into your realm, station your dragons in your cities or release them.',
+      'Take a dragon you tamed with Bend Will into your realm, station your dragons in your cities or release them.')
+
+def mesg(low, edid, text, buttons):
+    p.add_record('MESG', edid, [[b'DESC', zs(text)], [b'INAM', struct.pack('<I', 0)], [b'QNAM', struct.pack('<I', DQ)],
+                                [b'DNAM', struct.pack('<I', 1)]] + [[b'ITXT', zs(b_)] for b_ in buttons], fid=F(low))
+
+mesg(0x80A, 'RF_DragonRecruitMsg', "<Alias=Candidate> bows to your Thu'um.\n\nTake this dragon into the service of your realm? "
+     "It will guard one of your cities and fight your enemies there.", ['Take it into service', 'Not now'])
+mesg(0x80B, 'RF_DragonMenuMsg', 'Dragons of your realm: %.0f of 9.\n\nTo station a dragon, stand in one of your cities.',
+     ['Station a dragon here', 'Release a dragon', 'Close'])
+mesg(0x80C, 'RF_DragonPickMsg', '<Alias=Choice>\n<Alias=ChoiceLoc>', ['Choose this dragon', 'Next dragon', 'Back'])
+mesg(0x80D, 'RF_DragonReleaseMsg', 'Release <Alias=Choice> from your service? It flies off and does not come back.',
+     ['Release', 'Keep it'])
+
+# orbit packages: copy of MQCallDragonOrbitPlayer (template "Orbit"), target = the slot's post marker alias, no conditions
+for i in range(9):
+    pk = []
+    for k, v in V[0x46B90]:
+        if k in (b'EDID', b'CTDA', b'CIS1', b'CIS2'): continue
+        if k == b'QNAM': v = struct.pack('<I', DQ)
+        if k == b'PLDT': v = struct.pack('<IIi', 8, 12 + i, 50)  # 8 = alias (reference)
+        pk.append([k, v])
+    p.add_record('PACK', 'RF_DragonGuard%d' % i, pk, fid=F(0x810 + i))
+
+def ref_alias(aid, name, flags=0x2, pack=None):
+    f = [[b'ALST', struct.pack('<I', aid)], [b'ALID', zs(name)], [b'FNAM', struct.pack('<I', flags)]]
+    if pack: f.append([b'ALPC', struct.pack('<I', pack)])
+    return f + [[b'VTCK', struct.pack('<I', 0)], [b'ALED', b'']]
+
+def loc_alias(aid, name, flags=0x2):
+    return [[b'ALLS', struct.pack('<I', aid)], [b'ALID', zs(name)], [b'FNAM', struct.pack('<I', flags)], [b'ALED', b'']]
+
+# 0x100 = stores text: the menus name these aliases (<Alias=...>); without it the box shows "[...]" or does not open
+al = ref_alias(0, 'Candidate', 0x102) + ref_alias(1, 'Choice', 0x102) + loc_alias(2, 'ChoiceLoc', 0x102)
+for i in range(9): al += ref_alias(3 + i, 'Dragon%d' % i, pack=F(0x810 + i))
+for i in range(9): al += ref_alias(12 + i, 'Post%d' % i)
+p.add_record('QUST', 'RF_Dragons', [
+    [b'VMAD', vmad([('RF_DragonsScript', [])])],
+    [b'FULL', zs('Realmforge Dragons')],
+    [b'DNAM', struct.pack('<HBBII', 0x0001, 60, 0, 0, 0)],
+    [b'ANAM', struct.pack('<I', 21)]] + al, fid=DQ)
+
+p.next_id = 0x819
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'Realmforge.esp')
 p.save(out, esl=True)
 os.remove(tmp)
