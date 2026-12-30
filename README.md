@@ -67,6 +67,9 @@ Changelog
 0.1.1
 - Fixed black faces of settlers, farmers, hunters, lumberjacks, miners and bards: the 82 race presets they take their
   faces from (and two draugr) had no face data. The build now checks that every character that shows a face has it.
+- Fixed purple textures that came from the original: saws and pickaxes of every material, the material crates, a
+  dresser and an apple now use Skyrim's own textures, and map markers no longer point to the author's hard drive.
+  The build now checks that every texture of every model exists.
 - Descriptions corrected: Realmforge is built on the Current development build, not on the last release 0.3.9.
 0.1.0
 - First release.

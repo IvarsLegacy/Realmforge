@@ -89,6 +89,12 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'OWN ASSETS FAILED' }
     robocopy "$proj\assets-own" $pkg /E /NFL /NDL /NJH /NJS /NP | Out-Null
     if ($LASTEXITCODE -ge 8) { throw 'COPY own assets FAILED' }
+    # 4b2b. 0.1.1: textures the original models name but that never existed (purple in game) -> Skyrim's own;
+    #       absolute paths from the author's machine -> relative. Then every texture of every model must exist.
+    py -3.11 "$proj\tools\fix_textures.py" $pkg
+    if ($LASTEXITCODE -ne 0) { throw 'FIX TEXTURES FAILED' }
+    py -3.11 "$proj\tools\check_textures.py" $pkg
+    if ($LASTEXITCODE -ne 0) { throw 'TEXTURE CHECK FAILED' }
     # 4b3. faces exported anew in the Creation Kit (28.12., Ctrl+F4 against vanilla heads, art-src\facegen-neu): 89 NPCs.
     #      They replace Galvatron's set; 88 of his files belong to no NPC of the plugin, the CS_Race* actors are
     #      CharGen face presets, for which the CK writes no FaceGen.
