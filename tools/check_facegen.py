@@ -86,7 +86,10 @@ NO_FACE = {'CS_CraftingSelection', 'CS_StorageEquipmentFaction', 'CS_StorageEqui
            'CS_StorageTax', 'CS_StorageTransferActor', 'CS_StorageTreasury', 'CS_StorageWage',
            'CS_TroopFactionPlayer12Skeever', 'CS_TroopFactionPlayer13Wolf', 'CS_TroopFactionPlayer14SabreCat',
            'CS_TroopFactionPlayer15FrostbiteSpider', 'CS_TroopFactionPlayer16Bear', 'CS_TroopFactionPlayer17Troll',
-           'CS_TroopFactionPlayer19Mammoth'}
+           'CS_TroopFactionPlayer19Mammoth',
+           # Rasse CS_DraugrRace (05506471) hat kein "FaceGen Head" (DATA-Flags 0x12208900), keine Kopfteile:
+           # das Spiel nutzt hier kein FaceGen, und der CK exportiert dafuer auch keins.
+           'CS_EncDraugr01Melee1HHeadM00', 'CS_EncDraugr01Melee1HHeadM01'}
 missing = sorted(npcs[f]['edid'] for f in bad if npcs[f]['edid'] not in NO_FACE)
 tints = set()
 if tintdir:

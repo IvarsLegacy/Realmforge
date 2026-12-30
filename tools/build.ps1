@@ -100,17 +100,18 @@ try {
     py -3.11 "$proj\tools\check_textures.py" $pkg
     if ($LASTEXITCODE -ne 0) { throw 'TEXTURE CHECK FAILED' }
     # 4b3. faces exported anew in the Creation Kit (28.12., Ctrl+F4 against vanilla heads, art-src\facegen-neu): 89 NPCs.
-    #      They replace Galvatron's set; 88 of his files belong to no NPC of the plugin, the CS_Race* actors are
-    #      CharGen face presets, for which the CK writes no FaceGen.
+    #      They replace Galvatron's set; 88 of his files belong to no NPC of the plugin (73 of them are the faces of
+    #      the 0.3.9 presets CS_DBSoldier*, which Current replaced by CS_Race* without exporting FaceGen).
     foreach ($fg in @(@("meshes\actors\character\FaceGenData\FaceGeom", "FaceGeom"), @("textures\actors\character\FaceGenData\FaceTint", "FaceTint"))) {
         $dst = "$pkg\$($fg[0])\conquerskyrim.esp"
         if (Test-Path $dst) { Remove-Item -Recurse -Force $dst }
         New-Item -ItemType Directory -Force $dst | Out-Null
         Copy-Item "$proj\art-src\facegen-neu\$($fg[1])\Realmforge - Conquest.esp\*" $dst
-        # 0.1.1: the 82 CS_Race* face presets and 2 draugr, exported with "facegen_ck_gui.py start --presets"
-        #        (settlers, farmers, hunters, bards ... take their faces from the presets; without FaceGen they were black)
+        # 0.1.1: the 82 CS_Race* face presets, exported with "facegen_ck_gui.py start --presets" (settlers, farmers,
+        #        hunters, bards ... take their faces from the presets; without FaceGen they were black). The CK skipped
+        #        them until the stale "Use Traits" template flag (no TPLT since Current) was cleared in the helper copy.
         Copy-Item "$proj\art-src\facegen-vorlagen\$($fg[1])\Realmforge - Conquest.esp\*" $dst
-        if ((Get-ChildItem $dst -File).Count -ne 173) { throw "FaceGen $($fg[1]): not 173 files" }
+        if ((Get-ChildItem $dst -File).Count -ne 171) { throw "FaceGen $($fg[1]): not 171 files (89 + 82)" }
     }
     # every own NPC that shows a face (also through templates and leveled lists) must have FaceGen
     py -3.11 "$proj\tools\check_facegen.py" "$pkg\conquerskyrim.esp" "$pkg\meshes\actors\character\FaceGenData\FaceGeom\conquerskyrim.esp" "$pkg\textures\actors\character\FaceGenData\FaceTint\conquerskyrim.esp"

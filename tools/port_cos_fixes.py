@@ -1046,3 +1046,54 @@ fix('CS_CityManagementPopulation', 'Legende: standing in the hold (-100..100) mo
             endif
         endif
 ''')
+
+# --- 0.1.1: errors the Creation Kit reports in Galvatron's Current plugin (30.12.) -------------------------------------
+SIEGE_WHY = ('0.1.1 CK: 5 dialogue lines check ::CancellingAttack_var != 1, but Current dropped the conditional property '
+             '(0.3.9 had it); restored, set while a siege is called off')
+fix('CS_AttackCitySiegeScript', SIEGE_WHY,
+    'Scriptname CS_AttackCitySiegeScript extends Quest conditional\n',
+    'Scriptname CS_AttackCitySiegeScript extends Quest conditional\n\n'
+    '; Realmforge: read by dialogue conditions (GetVMQuestVariable CancellingAttack), 1 while the siege is called off\n'
+    'int Property CancellingAttack Auto conditional\n')
+fix('CS_AttackCitySiegeScript', SIEGE_WHY,
+    '    debug.trace("Started Siege Initialization")\n',
+    '    debug.trace("Started Siege Initialization")\n    CancellingAttack = 0\n')
+fix('CS_AttackCitySiegeScript', SIEGE_WHY,
+    '    ;Remove Unit Orders\n    Stop()\n',
+    '    ;Remove Unit Orders\n    CancellingAttack = 1\n    Stop()\n')
+
+CITY_JARL = CITY_HELPER + '''
+; Realmforge: the jarl of a hold from the city management (Current removed the jarl aliases of CS_FactionGovernment)
+Actor Function RF_CityJarl(int rf_hold)
+    CS_CityManagementOwnership rf_own = RF_CityManagement(rf_hold) as CS_CityManagementOwnership
+    if rf_own && rf_own.Jarl
+        return rf_own.Jarl.GetActorRef()
+    endif
+    return None
+EndFunction
+'''
+GOV_WHY = ('0.1.1 CK: Current removed the jarl, steward and housecarl aliases of CS_FactionGovernment, the property '
+           'still pointed at them ("<nullptr alias>"); now the city management of the hold')
+fix('CS_ChooseStewardScript', GOV_WHY,
+    '    if Steward.GetActorRef() && !GovSteward[citynum].GetActorRef()\n'
+    '        GovSteward[citynum].ForceRefTo(Steward.GetActorRef())\n',
+    '    CS_CityManagementOwnership rf_own = RF_CityManagement(citynum) as CS_CityManagementOwnership\n'
+    '    if rf_own && rf_own.Steward && Steward.GetActorRef() && !rf_own.Steward.GetActorRef()\n'
+    '        rf_own.Steward.Recruit(Steward.GetActorRef())\n')
+fix('CS_ChooseStewardScript', GOV_WHY,
+    '    if Housecarl.GetActorRef() && !GovHousecarl[citynum].GetActorRef()\n'
+    '        GovHousecarl[citynum].ForceRefTo(Housecarl.GetActorRef())\n',
+    '    if rf_own && rf_own.HouseCarl && Housecarl.GetActorRef() && !rf_own.HouseCarl.GetActorRef()\n'
+    '        rf_own.HouseCarl.Recruit(Housecarl.GetActorRef())\n')
+fix('CS_ChooseStewardScript', GOV_WHY, None, CITY_HELPER)
+fix('CS_TIF__020316ED', GOV_WHY,
+    '\t\tif PrisonerNew.GetActorRef() == JarlTrue[i].GetActorRef()\n',
+    '\t\tif PrisonerNew.GetActorRef() && PrisonerNew.GetActorRef() == RF_CityJarl(i)\n')
+fix('CS_TIF__020316ED', GOV_WHY, None, CITY_JARL)
+fix('CS_TeleportToChill', GOV_WHY + ' (JarlTrue was the jarl of Winterhold, hold 8)',
+    '\tif akTarget == JarlTrue.GetActorRef()\n',
+    '\tif akTarget && akTarget == RF_CityJarl(8)\n')
+fix('CS_TeleportToChill', GOV_WHY + ' (JarlTrue was the jarl of Winterhold, hold 8)', None, CITY_JARL)
+# CS_ArmyMissionMovingScript (CK: property CS_SettlementWorkersQuest -> deleted form) is NOT ported: its released
+# source calls AssignRegimentToMission/DeleteTroops, which the shipped CS_ArmyMissionScript.pex does not have, so
+# the source does not match the shipped script. The shipped .pex stays; fix_plugin.py clears the dangling property.
