@@ -4,7 +4,7 @@
 $ErrorActionPreference = 'Stop'
 $proj = (Resolve-Path "$PSScriptRoot\..").Path
 $version = '0.0.1'         # local test archive (Vortex staging keeps this name)
-$releaseVersion = '0.1.2'  # public archive
+$releaseVersion = '0.1.3'  # public archive
 $game = 'C:\Steam\steamapps\common\Skyrim Special Edition'
 $env:PATH = "C:\SkyrimMods\tools\xmake;$env:PATH"
 if (-not $env:CURL_CA_BUNDLE -and (Test-Path 'G:\HeartboundVoice\ca-bundle.pem')) { $env:CURL_CA_BUNDLE = 'G:\HeartboundVoice\ca-bundle.pem' }

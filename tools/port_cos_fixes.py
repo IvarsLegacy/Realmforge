@@ -1097,3 +1097,102 @@ fix('CS_TeleportToChill', GOV_WHY + ' (JarlTrue was the jarl of Winterhold, hold
 # CS_ArmyMissionMovingScript (CK: property CS_SettlementWorkersQuest -> deleted form) is NOT ported: its released
 # source calls AssignRegimentToMission/DeleteTroops, which the shipped CS_ArmyMissionScript.pex does not have, so
 # the source does not match the shipped script. The shipped .pex stays; fix_plugin.py clears the dangling property.
+
+# ------------------------------------------------------------------------------------------- production (0.1.3)
+# Found by a copy-paste scan over all CoS sources (31.12.2026, after a Discord report about a settlement lumber mill).
+PW = ('P1 Building a cookery replaced the whole smelter list with the (empty) cookery list: from then on neither '
+      'the cookery nor any smelter of that city produced anything')
+fix('CS_CityManagementEconomy', PW,
+    '        BuildingsSmelters = AddToArray(Building, BuildingsCookeries)\n',
+    '        BuildingsCookeries = AddToArray(Building, BuildingsCookeries)\n')
+fix('CS_CityManagementEconomy', PW + ' (city setup also set the smelters up twice instead of the cookeries)',
+    '    debug.trace("City " + holdnum + " setting up Cookeries...")\n    SetUpInitialBuildings(BuildingsSmelters)\n',
+    '    debug.trace("City " + holdnum + " setting up Cookeries...")\n    SetUpInitialBuildings(BuildingsCookeries)\n')
+FW = ('P2 Fisheries never produced food: the plugin names them "Fishery", the scripts asked for "Fishing", so the '
+      'output was always 0 and a fishery built in a settlement was never added to its building list')
+fix('CS_CityManagementEconomy', FW,
+    '    elseif BuildingType == "Fishing"\n',
+    '    elseif BuildingType == "Fishing" || BuildingType == "Fishery"\n')
+fix('CS_BuildingManagementScript', FW,
+    '    elseif BuildingType == "Fishing"\n',
+    '    elseif BuildingType == "Fishing" || BuildingType == "Fishery"\n')
+fix('CS_CityManagementEconomy', 'P1/P2 repair for existing saves: opening a building\'s ledger files it under the right list', None, '''
+; Realmforge (P1/P2): repairs a building that CoS filed wrongly - a cookery that landed in the smelter list, a smelter
+; that the cookery bug dropped, a fishery that was never listed. Called when the player opens the building's ledger.
+Function RF_RepairBuildingList(ObjectReference akBuilding)
+    CS_BuildingManagementScript rf_b = akBuilding as CS_BuildingManagementScript
+    if !rf_b
+        return
+    endif
+    string rf_type = rf_b.BuildingType
+    if rf_type == "Cookery"
+        if BuildingsCookeries.Find(akBuilding) < 0
+            if BuildingsSmelters.Find(akBuilding) >= 0
+                BuildingsSmelters = RemoveFromArray(akBuilding, BuildingsSmelters)
+            endif
+            BuildingsCookeries = AddToArray(akBuilding, BuildingsCookeries)
+            debug.trace("Realmforge: cookery " + akBuilding + " moved to the cookery list")
+        endif
+    elseif rf_type == "Smelter"
+        if BuildingsSmelters.Find(akBuilding) < 0
+            BuildingsSmelters = AddToArray(akBuilding, BuildingsSmelters)
+            debug.trace("Realmforge: smelter " + akBuilding + " back in the smelter list")
+        endif
+    elseif rf_type == "Fishing" || rf_type == "Fishery"
+        if BuildingsFishing.Find(akBuilding) < 0
+            BuildingsFishing = AddToArray(akBuilding, BuildingsFishing)
+            debug.trace("Realmforge: fishery " + akBuilding + " added to the fishing list")
+        endif
+    endif
+EndFunction''')
+fix(B, 'P1/P2 repair for existing saves: opening a ledger files the building under the right list',
+    '''    Building = BuildingToUse
+    BuildingScript = BuildingToUse as CS_BuildingManagementScript
+''', '''    Building = BuildingToUse
+    BuildingScript = BuildingToUse as CS_BuildingManagementScript
+    if BuildingScript && (BuildingScript.City as CS_CityManagementEconomy)
+        (BuildingScript.City as CS_CityManagementEconomy).RF_RepairBuildingList(BuildingToUse) ; Realmforge P1/P2
+    endif
+''')
+
+RW = ('P3 Lumber mills, tanneries, smelters and cookeries never produced anything (Discord report, 31.12.): their input '
+      'chest never got its recipe (SetAllCraftingSources is called nowhere), so every day the inputs went into the chest '
+      'and straight back to the storage. Now the recipe and the storages are set on the chest at setup and before '
+      'every production pass, which also repairs existing saves on the next day')
+fix('CS_BuildingManagementScript', RW,
+    '        (InputChest as CS_BuildingManagementCraftingScript).Building = self\n',
+    '        (InputChest as CS_BuildingManagementCraftingScript).Building = self\n'
+    '        (InputChest as CS_BuildingManagementCraftingScript).CraftingType = CraftingType ; Realmforge P3\n')
+fix('CS_BuildingManagementScript', RW,
+    '''    if CraftingType
+        (InputChest as CS_BuildingManagementCraftingScript).CraftedItemsAmount = new int[20]
+''', '''    if CraftingType
+        RF_PrepareInputChest() ; Realmforge P3
+        (InputChest as CS_BuildingManagementCraftingScript).CraftedItemsAmount = new int[20]
+''')
+fix('CS_BuildingManagementScript', RW, None, '''
+; Realmforge P3: the input chest needs the recipe, else OnItemAdded hands every input straight back
+Function RF_PrepareInputChest()
+    CS_BuildingManagementCraftingScript rf_chest = InputChest as CS_BuildingManagementCraftingScript
+    if rf_chest
+        rf_chest.Building = self
+        rf_chest.CraftingType = CraftingType
+        rf_chest.StorageFood = GetStorageDestination("Food")
+        rf_chest.StorageMaterials = GetStorageDestination("Materials")
+        rf_chest.StorageEquipment = GetStorageDestination("Equipment")
+    endif
+EndFunction''')
+BW = ('P4 Blacksmiths never crafted: they have several recipes and no single input chest, and the daily pass only '
+      'crafted for buildings with a single input chest. Now buildings with chosen crafting tasks craft too')
+fix('CS_BuildingManagementScript', BW,
+    '''        if InputChest
+            ;(InputChest as CS_BuildingManagementCraftingScript).AddCraftingResults()
+''', '''        if InputChest || CraftingSelections.Length > 0 ; Realmforge P4
+            ;(InputChest as CS_BuildingManagementCraftingScript).AddCraftingResults()
+''')
+fix('CS_BuildingManagementScript', BW,
+    '''    if InputChest
+        TotalOutput = CraftingOutput
+''', '''    if InputChest || CraftingSelections.Length > 0 ; Realmforge P4
+        TotalOutput = CraftingOutput
+''')

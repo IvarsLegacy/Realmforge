@@ -112,7 +112,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* skse)
 	SKSE::Init(skse);
 	SetupLog();
 	const auto ver = REL::Module::get().version();
-	logger::info("Realmforge 0.1.2 loaded, game {}.{}.{}", ver[0], ver[1], ver[2]);
+	logger::info("Realmforge 0.1.3 loaded, game {}.{}.{}", ver[0], ver[1], ver[2]);
 	SKSE::GetMessagingInterface()->RegisterListener(OnMessage);
 	SKSE::GetPapyrusInterface()->Register(RF::Papyrus::Register);
 	auto s = SKSE::GetSerializationInterface();

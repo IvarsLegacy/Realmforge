@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "lenceviox-realmforge",
   "title": "Realmforge",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "documented_mod_version": "0.1.2",
   "requires_plugin": "Realmforge.esp",
   "articles": [
@@ -70,7 +70,7 @@
       "subject": "Realmforge",
       "title": "Buildings, workers and production",
       "group": "Running your realm",
-      "text": "Production works in a chain:\n- Base buildings gather raw goods: farms, hunting lodges, fisheries, logging camps, lumber mills and mines.\n- Refining buildings turn them into something useful: lumber mill, tannery, smelter and cookery.\n- Crafting buildings make finished goods: the blacksmith (building materials, troop equipment and jewelry), the tavern and the meadery.\n\nEach building is managed through its ledger:\n- Build at least one worker station first. A building without a station does nothing.\n- Hire workers and set their daily wage (0 to 200 gold).\n- Give crafting buildings their tasks, and upgrade buildings with resources.\n\nWorkers can be equipped from your equipment stores, in tiers I to VIII. Smaller holdings can be turned into a farm, a hunting lodge or a lumber mill.\n\nTo grow, you need homes: build houses or tents for new settlers in the city's population menu.",
+      "text": "Production works in a chain:\n- Base buildings gather raw goods: farms, hunting lodges, fisheries, logging camps, lumber mills and mines.\n- Refining buildings turn them into something useful: lumber mill, tannery, smelter and cookery.\n- Crafting buildings make finished goods: the blacksmith (building materials, troop equipment and jewelry), the tavern and the meadery.\n\nEach building is managed through its ledger:\n- Build at least one worker station first. A building without a station does nothing.\n- Hire workers and set their daily wage (0 to 200 gold).\n- Give crafting buildings their tasks, and upgrade buildings with resources.\n\nRefining and crafting buildings take their inputs from your stores once a day. Each worker handles as many units as the building's level: a level 2 lumber mill with 2 workers turns 4 wood logs into 20 planks a day. The ledger shows the output of the last day.\n\nWorkers can be equipped from your equipment stores, in tiers I to VIII. Smaller holdings can be turned into a farm, a hunting lodge or a lumber mill.\n\nTo grow, you need homes: build houses or tents for new settlers in the city's population menu.",
       "tags": [
         "ledger",
         "workers",

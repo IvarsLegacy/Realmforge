@@ -1,4 +1,4 @@
-﻿Realmforge 0.1.2
+﻿Realmforge 0.1.3
 ================
 Copyright (C) 2026 LencevioX
 Nexus Mods: https://www.nexusmods.com/skyrimspecialedition/mods/206017
@@ -68,6 +68,19 @@ What was completed or fixed compared to the Current development build (selection
 - Details: "Conquest of Skyrim - Rights and Changes.txt". The full source of every changed script is included.
 
 Changelog
+0.1.3
+- Lumber mills, tanneries, smelters and cookeries now produce. Their input chest never got its recipe (the function
+  that sets it was called nowhere), so every day the logs, hides, ores or raw food went in and straight back to the
+  storage, and the daily output stayed at 0. Thanks to CaptPolak for the report. Existing saves work again from the
+  next day on, nothing to do.
+- Blacksmiths now craft the tasks you give them. The daily update skipped every building with more than one recipe.
+- Fisheries now produce food. The plugin calls them "Fishery" while the scripts asked for "Fishing", so every fishery,
+  in cities and in settlements, produced nothing, and one built in a settlement was never counted at all.
+- Building a cookery no longer stops your smelters. It replaced the smelter list of the city with the cookery list, so
+  neither the cookery nor any smelter there produced anything.
+- Already affected in your save: open the ledger of each smelter, cookery and settlement fishery once. That files it
+  under the right list again.
+- The fishery and cookery bugs were found by a search over all Conquest of Skyrim scripts for copy-paste slips.
 0.1.2
 - Dragon garrison, the feature Conquest of Skyrim never finished: dragons tamed with Bend Will join your realm through
   the new power "Command Dragons" and guard your cities. Galvatron left only an unreachable draft of it in Current.
