@@ -59,7 +59,7 @@ try {
     Copy-Item "$proj\build-papyrus\*.pex" "$pkg\Scripts\"
     Copy-Item "$proj\papyrus\*.psc" "$pkg\Source\Scripts\"
     Copy-Item "$proj\view\Realmforge\*.html" "$pkg\PrismaUI\views\Realmforge\"
-    robocopy "$proj\data\Polyglot" "$pkg\SKSE\Plugins\Polyglot" /E /NFL /NDL /NJH /NJS /NP | Out-Null  # translations (Polyglot)
+    robocopy "$proj\data\Polyglot" "$pkg\SKSE\Plugins\Polyglot" /E /XF TRANSLATION_TEMPLATE.txt /NFL /NDL /NJH /NJS /NP | Out-Null  # translations (Polyglot)
     if ($LASTEXITCODE -ge 8) { throw 'COPY Polyglot FAILED' }
     robocopy "$proj\data\Interface" "$pkg\Interface" /E /NFL /NDL /NJH /NJS /NP | Out-Null  # MCM labels ($ keys)
     if ($LASTEXITCODE -ge 8) { throw 'COPY Interface FAILED' }

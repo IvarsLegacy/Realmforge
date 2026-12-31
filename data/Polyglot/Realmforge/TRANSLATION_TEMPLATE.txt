@@ -1,0 +1,112 @@
+# Realmforge - translation template (Polyglot).
+# Format: English<TAB>Translation, one string per line, UTF-8.
+# Save as <LANGUAGE>.txt in this folder, e.g. RUSSIAN.txt, FRENCH.txt.
+# Keep placeholders like {0} and {1} exactly as they are. Lines starting with # are comments.
+# Check your file: python tools/check_translations.py <file>
+_name	<name of your language, e.g. Русский>
+_by	<your name>
+Realm	
+Cities	
+choose	
+tab	
+close	
+Treasury	
+Treasury (gold)	
+Stores	
+Food	
+Materials	
+Equipment	
+Territory	
+Villages	
+Settlements	
+Your realm	
+Your cities	
+Your city	
+1 city under your rule	
+{0} cities under your rule	
+happiness {0} %, {1} people	
+Held by {0}	
+nobody	
+vacant	
+No realm yet	
+Read the book How to Start a Faction (book chest near Riverwood) to found your faction: name, troop name, banner and colour, then the races you allow.	
+The economy of your realm starts at the end of the founding (race selection).	
+The Conquest plugin of Realmforge (Realmforge - Conquest.esp) is not loaded.	
+No city data yet.	
+The economy of this city is still being set up.	
+Happiness	
+Court	
+Jarl	
+Steward	
+Housecarl	
+Court mage	
+People	
+Population	
+Commoners	
+Workers	
+Unemployed	
+Guards	
+Food shortfall	
+Income tax	
+Housing tax	
+Taxes collected	
+Wages paid	
+Production per day	
+Farms	
+Hunting (food)	
+Fishing	
+Mines	
+Lumber	
+Hunting (hides)	
+Buildings	
+Hunting lodges	
+Fisheries	
+Logging camps	
+Lumber mills	
+Tanneries	
+Smelters	
+Cookeries	
+Blacksmiths	
+Shops	
+Houses	
+Military	
+Barracks level	
+Military personnel	
+Regiments at home	
+Regiments deployed	
+Another menu is open - close it first.	
+Realmforge needs Prisma UI or Magelight UI for its window.	
+Battles and war	
+Realm window	
+Hotkey for the realm window	
+A key that opens and closes the realm window. Unmapped: only the lesser power Realm opens it.	
+The lesser power Realm opens it too.	
+Realm is in the Powers section of your magic menu.	
+Legende	
+Report deeds as a ruler to Legende	
+Founding your realm, taking cities, becoming jarl, executing or pardoning prisoners and changing taxes count for your reputation in Legende. Off: Legende hears nothing from Realmforge.	
+Effect of standing on happiness	
+How much your standing in a hold (Legende) changes the happiness of your cities there, at most this many points up or down. 0 = no effect.	
+Battles	
+Battle size (soldiers per side)	
+How many soldiers fight on each side at the same time in sieges and battles. Fewer is easier on weaker computers.	
+Reinforcement speed	
+How fast fallen soldiers are replaced during a battle.	
+War	
+Enemy recovery time	
+Game hours an enemy army needs to recover after a battle.	
+Enemy respawn time	
+Game hours until defeated enemy troops are replaced.	
+At your side: {0}	
+# dragon garrison (0.1.2)
+Found your realm first: dragons serve a realm, not a wanderer.	
+Nine dragons already serve your realm.	
+No dragon serves your realm yet. Tame one with Bend Will, then use Command Dragons.	
+Land and dismount first, then take the dragon into your service.	
+{0} joins your realm. It waits here until you station it in one of your cities.	
+{0} now guards {1}.	
+Stand in one of your cities to station a dragon there.	
+{0} has left your service.	
+{0}, dragon of your realm, has fallen.	
+{0} was lost. Its dragon flies on to guard another of your cities.	
+{0} was lost. Its dragon stays and fights on.	
