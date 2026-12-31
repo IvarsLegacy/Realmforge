@@ -1196,3 +1196,55 @@ fix('CS_BuildingManagementScript', BW,
 ''', '''    if InputChest || CraftingSelections.Length > 0 ; Realmforge P4
         TotalOutput = CraftingOutput
 ''')
+
+# ------------------------------------------------------------------------------------------- custom equipment (0.1.3)
+EW = ('#10 Custom troop/commander/guard equipment ate what the player put in: only the item types are remembered '
+      '(troops get copies through leveled lists) and the helper actor was deleted with the real items. The given '
+      'items are a pattern only, so they now go back to the player when the window closes')
+fix('CS_CustomEquipmentTroopActorScript', EW, None, '''
+Form[] RF_SnapForms
+int[] RF_SnapCounts
+
+; Realmforge #10: what the helper holds before the player opens it (copies of the current custom equipment)
+Function RF_Snapshot()
+    int rf_n = GetNumItems()
+    RF_SnapForms = Utility.CreateFormArray(rf_n)
+    RF_SnapCounts = Utility.CreateIntArray(rf_n)
+    int rf_i = 0
+    while rf_i < rf_n
+        Form rf_f = GetNthForm(rf_i)
+        RF_SnapForms[rf_i] = rf_f
+        RF_SnapCounts[rf_i] = GetItemCount(rf_f)
+        rf_i += 1
+    endwhile
+EndFunction
+
+; Realmforge #10: the equipment is only a pattern (troops get copies), so what the player put in goes back to them
+Function RF_ReturnGiven()
+    if !RF_SnapForms
+        return
+    endif
+    GoToState("") ; no item events: the custom equipment lists stay as they are
+    Actor rf_player = Game.GetPlayer()
+    int rf_i = GetNumItems() - 1
+    while rf_i >= 0
+        Form rf_f = GetNthForm(rf_i)
+        int rf_before = 0
+        int rf_k = RF_SnapForms.Find(rf_f)
+        if rf_k >= 0
+            rf_before = RF_SnapCounts[rf_k]
+        endif
+        int rf_given = GetItemCount(rf_f) - rf_before
+        if rf_f && rf_given > 0
+            RemoveItem(rf_f, rf_given, true, rf_player)
+        endif
+        rf_i -= 1
+    endwhile
+EndFunction''')
+for rs, n in (('CS_FactionMilitaryReportScript', 3), ('CS_FactionManagementReport', 2)):
+    fix(rs, EW, '    EquipmentActor.OpenInventory(true)\n',
+        '    (EquipmentActor as CS_CustomEquipmentTroopActorScript).RF_Snapshot() ; Realmforge #10\n'
+        '    EquipmentActor.OpenInventory(true)\n', n)
+    fix(rs, EW, '    EquipmentActor.delete()\n',
+        '    (EquipmentActor as CS_CustomEquipmentTroopActorScript).RF_ReturnGiven() ; Realmforge #10\n'
+        '    EquipmentActor.delete()\n', n)

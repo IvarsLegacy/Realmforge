@@ -80,6 +80,9 @@ Changelog
   neither the cookery nor any smelter there produced anything.
 - Already affected in your save: open the ledger of each smelter, cookery and settlement fishery once. That files it
   under the right list again.
+- Custom equipment for troops, commanders and guards no longer eats your items. The game only remembers which items
+  you chose (your soldiers get copies) and then deleted the helper with your real items. They now go back to you
+  when you close the window.
 - The fishery and cookery bugs were found by a search over all Conquest of Skyrim scripts for copy-paste slips.
 0.1.2
 - Dragon garrison, the feature Conquest of Skyrim never finished: dragons tamed with Bend Will join your realm through

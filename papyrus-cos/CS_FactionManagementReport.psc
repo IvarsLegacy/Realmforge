@@ -14,7 +14,8 @@
 ;   L15 Military: "Training" did nothing; armies/divisions opened a regiment of the same list index;
 ;   L15;
 ;   L16 Line of succession: "Back" closed everything;
-;   compile compatibility with the shipped scripts (same runtime result as the original)
+;   compile compatibility with the shipped scripts (same runtime result as the original);
+;   #10 Custom troop/commander/guard equipment ate what the player put in: only the item types are remembered (troops get copies through leveled lists) and the helper actor was deleted with the real items. The given items are a pattern only, so they now go back to the player when the window closes
 Scriptname CS_FactionManagementReport extends Quest conditional
 
 import CS_CommonFunctions
@@ -2172,11 +2173,13 @@ Function GetTroopEquipment(int trooptype, int gender=-1)
     (EquipmentActor as CS_CustomEquipmentTroopActorScript).gender = gender
     (EquipmentActor as CS_CustomEquipmentTroopActorScript).GoToState("TroopReady")
     
+    (EquipmentActor as CS_CustomEquipmentTroopActorScript).RF_Snapshot() ; Realmforge #10
     EquipmentActor.OpenInventory(true)
     while utility.IsInMenuMode()
         utility.wait(0.1)
     endwhile
     
+    (EquipmentActor as CS_CustomEquipmentTroopActorScript).RF_ReturnGiven() ; Realmforge #10
     EquipmentActor.delete()
     
     if ModifiedTroop
@@ -2252,11 +2255,13 @@ Function GetCommanderEquipment(int unittype, int gender=-1)
     (EquipmentActor as CS_CustomEquipmentTroopActorScript).gender = gender
     (EquipmentActor as CS_CustomEquipmentTroopActorScript).GoToState("CommanderReady")
     
+    (EquipmentActor as CS_CustomEquipmentTroopActorScript).RF_Snapshot() ; Realmforge #10
     EquipmentActor.OpenInventory(true)
     while utility.IsInMenuMode()
         utility.wait(0.1)
     endwhile
     
+    (EquipmentActor as CS_CustomEquipmentTroopActorScript).RF_ReturnGiven() ; Realmforge #10
     EquipmentActor.delete()
     
     if ModifiedCommander
